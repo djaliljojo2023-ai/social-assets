@@ -177,7 +177,18 @@ def reply():
     print('sent', ok, 'failed', fail)
 
 
+def subscribe():
+    for key, pg in meta.pages().items():
+        try:
+            before = meta.call(f"{pg['id']}/subscribed_apps", {}, token=pg['token'])
+            print(key, 'before:', [(a.get('name'), a.get('subscribed_fields')) for a in before.get('data', [])])
+            r = meta.call(f"{pg['id']}/subscribed_apps", {'subscribed_fields': 'messages,messaging_postbacks,feed'}, token=pg['token'], post=True)
+            print(key, 'subscribe:', r)
+        except Exception as e:
+            print(key, 'subscribe failed:', str(e)[:300])
+
+
 if __name__ == '__main__':
     if not TOKEN:
         sys.exit('META_USER_TOKEN secret is not set.')
-    {'fetch': fetch, 'reply': reply}[sys.argv[1]]()
+    {'fetch': fetch, 'reply': reply, 'subscribe': subscribe}[sys.argv[1]]()
