@@ -1,0 +1,33 @@
+name: studio
+# Editing studio check: installs Remotion, HyperFrames, ffmpeg, Whisper, yt-dlp and renders test clips.
+# Also keeps a copy of the Whisper models in the release "studio-models" (the cloud container cannot reach OpenAI's CDN).
+on:
+  workflow_dispatch:
+  push:
+    paths: ['studio/**', '.github/workflows/studio.yml']
+permissions:
+  contents: write
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: 'studio
+          tools/design' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/whisper, key: whisper-small-medium-v1 }
+      - run: WHISPER_MODELS="small medium" bash studio/setup.sh
+      - run: bash studio/selftest.sh
+      - name: Mirror whisper models to release studio-models
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view studio-models >/dev/null 2>&1 || gh release create studio-models --title "Studio models" --notes "Whisper model mirror for the editing studio."
+          for m in small medium; do
+            gh release view studio-models --json assets -q '.assets[].name' | grep -qx "$m.pt" || gh release upload studio-models ~/.cache/whisper/$m.pt
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: studio-selftest, path: 'studio/out/*', retention-days: 14 }

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "historyId": "e6065d0c-2d98-4d32-963d-1e68950332bb",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/89/89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "fonts/cairo-arabic-400-normal.woff2": {
+      "hash": "1b36945f5f6a3d1fed3783999b887d0c56cfd66a41a04212a28aa79abbdff0e1",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/1b/1b36945f5f6a3d1fed3783999b887d0c56cfd66a41a04212a28aa79abbdff0e1"
+    },
+    "fonts/cairo-arabic-700-normal.woff2": {
+      "hash": "673212b4908a9a6366ad6beb8a8a58c91bc3cb7e6cc4802b315a240c2dd80eb9",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/67/673212b4908a9a6366ad6beb8a8a58c91bc3cb7e6cc4802b315a240c2dd80eb9"
+    },
+    "fonts/cairo-arabic-800-normal.woff2": {
+      "hash": "ba5febcd1f64ca49060a110276ea847e43a1d1e9c1ef554edaf65b2c0429194a",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/ba/ba5febcd1f64ca49060a110276ea847e43a1d1e9c1ef554edaf65b2c0429194a"
+    },
+    "fonts/cairo-latin-400-normal.woff2": {
+      "hash": "1e12ba8a71e04bed2e7d75c3bb3f147b8650888a6a4ccd56c12931601ec3afe6",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/1e/1e12ba8a71e04bed2e7d75c3bb3f147b8650888a6a4ccd56c12931601ec3afe6"
+    },
+    "fonts/cairo-latin-700-normal.woff2": {
+      "hash": "c174069a5fe05b9a60a058a4d35553fbba7c5207ae979e8fcde5ebc4dacce5a0",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/c1/c174069a5fe05b9a60a058a4d35553fbba7c5207ae979e8fcde5ebc4dacce5a0"
+    },
+    "fonts/cairo-latin-800-normal.woff2": {
+      "hash": "6ed8549a606ad21113e05f26a7996f19a4b462a48012f39e5c95e40c458a3b0a",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/6e/6ed8549a606ad21113e05f26a7996f19a4b462a48012f39e5c95e40c458a3b0a"
+    },
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "563ed47fe470077765f6349dc18185b091ad440038395cd6c697c55171e946df",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/56/563ed47fe470077765f6349dc18185b091ad440038395cd6c697c55171e946df"
+    },
+    "logo-bs.png": {
+      "hash": "91735209379250a1376f2fbfe0057e7faaba66d4eaeaf9966a13603320cf7f84",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/91/91735209379250a1376f2fbfe0057e7faaba66d4eaeaf9966a13603320cf7f84"
+    },
+    "logo-m.png": {
+      "hash": "dc6656c55819e27676a6aa86c2840c4c80dce20497a44767694faeb44294e632",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/dc/dc6656c55819e27676a6aa86c2840c4c80dce20497a44767694faeb44294e632"
+    },
+    "meta.json": {
+      "hash": "b76aa431cd735d6b841e570a19eb2cdf2443953d8271edc17c13badd538d77e0",
+      "content": "/root/.cache/hyperframes/history/e6065d0c-2d98-4d32-963d-1e68950332bb/blobs/b7/b76aa431cd735d6b841e570a19eb2cdf2443953d8271edc17c13badd538d77e0"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "d052583b-8e30-4013-aee9-c90ce5f4ec4b",
+      "completedAt": 1796313901615,
+      "output": "/home/claude/social-assets/studio/out/hyperframes-reel.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
