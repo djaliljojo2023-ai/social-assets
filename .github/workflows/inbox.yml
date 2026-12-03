@@ -1,0 +1,35 @@
+name: inbox
+on:
+  schedule:
+    - cron: '30 7 * * *'
+    - cron: '30 12 * * *'
+    - cron: '30 18 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['inbox/replies.enc']
+permissions:
+  contents: write
+concurrency: inbox
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: send replies
+        if: github.event_name == 'push'
+        run: python3 tools/inbox.py reply
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          INBOX_KEY: ${{ secrets.INBOX_KEY }}
+      - name: fetch new comments and messages
+        if: github.event_name != 'push'
+        run: python3 tools/inbox.py fetch
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          INBOX_KEY: ${{ secrets.INBOX_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A inbox
+          git commit -m "inbox update" || echo "nothing to commit"
+          git pull --rebase -q && git push || echo "push skipped"
