@@ -22,8 +22,9 @@ python3 "$HERE/../tools/design/music.py" warm 8 "$OUT/music.wav" 3 \
 
 echo "== Whisper: Arabic speech -> text"
 TEXT="مرحبا بكم في مدرسة الإخوة. التسجيلات مفتوحة الآن."
-edge-tts --voice ar-SA-HamedNeural --text "$TEXT" --write-media "$OUT/speech.mp3" >/dev/null 2>&1 \
-  || espeak-ng -v ar -s 140 -w "$OUT/speech.wav" "$TEXT"
+rm -f "$OUT"/speech.*
+{ edge-tts --voice ar-SA-HamedNeural --text "$TEXT" --write-media "$OUT/speech.mp3" >/dev/null 2>&1 && [ -s "$OUT/speech.mp3" ]; } \
+  || { rm -f "$OUT/speech.mp3"; espeak-ng -v ar -s 140 -w "$OUT/speech.wav" "$TEXT"; }
 SPEECH=$(ls "$OUT"/speech.* | head -1)
 whisper "$SPEECH" --model "${WHISPER_MODEL:-small}" --language ar --output_dir "$OUT" --output_format srt --fp16 False >/dev/null 2>&1 \
   && cat "$OUT"/speech.srt && [ -s "$OUT/speech.srt" ] && ok whisper || ko whisper
