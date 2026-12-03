@@ -20,13 +20,11 @@ jobs:
         run: python3 tools/inbox.py reply
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          INBOX_KEY: ${{ secrets.INBOX_KEY }}
       - name: fetch new comments and messages
         if: github.event_name != 'push'
         run: python3 tools/inbox.py fetch
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          INBOX_KEY: ${{ secrets.INBOX_KEY }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

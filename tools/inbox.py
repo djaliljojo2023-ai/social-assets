@@ -2,23 +2,38 @@
 
   python3 tools/inbox.py fetch   -> writes inbox/inbox.enc (new comments + DMs, encrypted)
   python3 tools/inbox.py reply   -> reads inbox/replies.enc, posts replies, logs hashed ids in inbox/done.json
-Encryption: openssl aes-256-cbc -pbkdf2 with secret INBOX_KEY (repo is public: logs show counts only).
+Repo is public, so the inbox is sealed with inbox/inbox-public.pem (only Claude holds the private key) and
+replies use a key derived from META_USER_TOKEN. No extra secret is needed. Logs show counts only.
 """
 import hashlib, json, os, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 import meta
 
-KEY = os.environ.get('INBOX_KEY', '')
 DAYS = int(os.environ.get('INBOX_DAYS', '7'))
 NOW = datetime.now(timezone.utc)
 DONE = 'inbox/done.json'
 
 
-def crypt(data, decrypt=False):
-    args = ['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '200000', '-salt', '-pass', 'env:INBOX_KEY', '-base64', '-A']
-    if decrypt:
-        args.insert(2, '-d')
-    return subprocess.run(args, input=data, capture_output=True, check=True).stdout
+TOKEN = os.environ.get('META_USER_TOKEN', '')
+REPLY_KEY = hashlib.sha256((TOKEN + ':inbox-replies').encode()).hexdigest()
+
+
+def seal(data):
+    """Encrypt for Claude only: random AES key, wrapped with the RSA public key in inbox/inbox-public.pem."""
+    key = os.urandom(32).hex()
+    body = subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '100000', '-salt', '-pass', 'env:K', '-base64', '-A'],
+                          input=data, capture_output=True, check=True, env=dict(os.environ, K=key)).stdout
+    wrapped = subprocess.run(['openssl', 'pkeyutl', '-encrypt', '-pubin', '-inkey', 'inbox/inbox-public.pem',
+                              '-pkeyopt', 'rsa_padding_mode:oaep', '-pkeyopt', 'rsa_oaep_md:sha256'],
+                             input=key.encode(), capture_output=True, check=True).stdout
+    import base64
+    return json.dumps({'k': base64.b64encode(wrapped).decode(), 'd': body.decode()}).encode()
+
+
+def open_replies(data):
+    """Replies are encrypted by Claude with a key derived from META_USER_TOKEN (delivered inside the sealed inbox)."""
+    return subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-iter', '100000', '-salt', '-pass', 'env:K', '-base64', '-A'],
+                          input=data, capture_output=True, check=True, env=dict(os.environ, K=REPLY_KEY)).stdout
 
 
 def ts(s):
@@ -114,15 +129,15 @@ def fetch():
         for x in it:
             counts[x['type']] = counts.get(x['type'], 0) + 1
         print(key, counts or 'nothing new')
-    blob = json.dumps({'fetched': NOW.isoformat(timespec='seconds'), 'items': allitems}, ensure_ascii=False).encode()
-    open('inbox/inbox.enc', 'wb').write(crypt(blob))
+    blob = json.dumps({'fetched': NOW.isoformat(timespec='seconds'), 'reply_key': REPLY_KEY, 'items': allitems}, ensure_ascii=False).encode()
+    open('inbox/inbox.enc', 'wb').write(seal(blob))
     print('total', len(allitems))
 
 
 def reply():
     if not os.path.exists('inbox/replies.enc'):
         print('no replies file'); return
-    reps = json.loads(crypt(open('inbox/replies.enc', 'rb').read(), decrypt=True))
+    reps = json.loads(open_replies(open('inbox/replies.enc', 'rb').read()))
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     ps = meta.pages()
     ok = fail = 0
@@ -149,6 +164,6 @@ def reply():
 
 
 if __name__ == '__main__':
-    if not KEY:
-        sys.exit('INBOX_KEY secret is not set.')
+    if not TOKEN:
+        sys.exit('META_USER_TOKEN secret is not set.')
     {'fetch': fetch, 'reply': reply}[sys.argv[1]]()
