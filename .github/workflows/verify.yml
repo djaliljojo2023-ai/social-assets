@@ -1,0 +1,15 @@
+name: verify
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/verify.yml', 'tools/verify.py', 'tools/meta.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/verify.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
