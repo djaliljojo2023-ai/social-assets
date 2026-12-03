@@ -13,3 +13,4 @@ jobs:
       - run: python3 tools/inbox.py subscribe
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+# rerun

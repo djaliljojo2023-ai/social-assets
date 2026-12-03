@@ -5,7 +5,7 @@
 Repo is public, so the inbox is sealed with inbox/inbox-public.pem (only Claude holds the private key) and
 replies use a key derived from META_USER_TOKEN. No extra secret is needed. Logs show counts only.
 """
-import hashlib, json, os, subprocess, sys, time
+import hashlib, json, os, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 import meta
 
@@ -178,14 +178,20 @@ def reply():
 
 
 def subscribe():
+    """Subscribe the two brand pages to this app's messaging (other pages: undo). Logs brand keys only."""
     for key, pg in meta.pages().items():
+        mine = key in meta.BRANDS
         try:
-            before = meta.call(f"{pg['id']}/subscribed_apps", {}, token=pg['token'])
-            print(key, 'before:', [(a.get('name'), a.get('subscribed_fields')) for a in before.get('data', [])])
-            r = meta.call(f"{pg['id']}/subscribed_apps", {'subscribed_fields': 'messages,messaging_postbacks,feed'}, token=pg['token'], post=True)
-            print(key, 'subscribe:', r)
+            if mine:
+                r = meta.call(f"{pg['id']}/subscribed_apps", {'subscribed_fields': 'messages,messaging_postbacks,feed'}, token=pg['token'], post=True)
+                print(key, 'subscribed:', r.get('success'))
+            else:
+                req = urllib.request.Request(meta.G + f"{pg['id']}/subscribed_apps?" + urllib.parse.urlencode({'access_token': pg['token']}), method='DELETE')
+                with urllib.request.urlopen(req, timeout=60) as x:
+                    json.load(x)
+                print('other page: unsubscribed')
         except Exception as e:
-            print(key, 'subscribe failed:', str(e)[:300])
+            print(key if mine else 'other page', 'failed:', str(e)[:200].replace(pg.get('name', '#'), '…'))
 
 
 if __name__ == '__main__':
