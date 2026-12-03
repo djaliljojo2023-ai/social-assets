@@ -15,8 +15,24 @@ for line in open('tools/extra-urls.txt').read().splitlines():
         open(f'shop/extra/{name}', 'wb').write(get(url)); log[name] = 'ok'
     except Exception as e:
         log[name] = str(e)
+slugs = open('tools/shop-slugs.txt').read().split()
+found = []
+for src in ('https://marouchkashop.com/sitemap.xml', 'https://marouchkashop.com/sitemap-products.xml', 'https://marouchkashop.com/collections/all', 'https://marouchkashop.com/products', 'https://marouchkashop.com/'):
+    try:
+        txt = get(src).decode('utf-8', 'replace')
+        for sub in re.findall(r'<loc>([^<]+sitemap[^<]*\.xml)</loc>', txt):
+            try:
+                txt += get(sub).decode('utf-8', 'replace')
+            except Exception:
+                pass
+        found += re.findall(r'marouchkashop\.com/products/([A-Za-z0-9_\-%]+)', txt) + re.findall(r'href="/products/([A-Za-z0-9_\-%]+)', txt)
+    except Exception as e:
+        log[src] = str(e)
+found = list(dict.fromkeys(found))
+open('shop/slugs-found.txt', 'w').write('\n'.join(found))
+slugs = list(dict.fromkeys(slugs + found))
 out = {}
-for slug in open('tools/shop-slugs.txt').read().split():
+for slug in slugs:
     try:
         html = get(f'https://marouchkashop.com/products/{slug}').decode('utf-8', 'replace')
         open(f'shop/pages/{slug}.html', 'w').write(html)
