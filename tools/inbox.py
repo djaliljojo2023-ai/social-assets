@@ -15,6 +15,7 @@ DONE = 'inbox/done.json'
 
 
 TOKEN = os.environ.get('META_USER_TOKEN', '')
+AUTO_GREETING = 'مرحبا بك'  # the page's own instant reply, not a human answer
 REPLY_KEY = hashlib.sha256((TOKEN + ':inbox-replies').encode()).hexdigest()
 
 
@@ -98,9 +99,15 @@ def fetch_brand(key, pg, done):
             msgs = cv.get('messages', {}).get('data', [])
             if not msgs:
                 continue
-            last = msgs[0]
             own = {pid, ig}
-            if last.get('from', {}).get('id') in own or h(last['id']) in done:
+            # newest customer message; page messages after it count only if they are not the automatic greeting
+            ci = next((k for k, m in enumerate(msgs) if m.get('from', {}).get('id') not in own), None)
+            if ci is None:
+                continue
+            if any(not (m.get('message') or '').startswith(AUTO_GREETING) for m in msgs[:ci]):
+                continue
+            last = msgs[ci]
+            if h(last['id']) in done:
                 continue
             if NOW - ts(last['created_time']) > timedelta(hours=24):
                 continue
