@@ -13,8 +13,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: 'studio
-          tools/design' }
+        with:
+          sparse-checkout: |
+            studio
+            tools/design
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - uses: actions/cache@v4
