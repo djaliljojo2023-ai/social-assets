@@ -1,15 +1,17 @@
 import { page } from './base.mjs';
-export const B = { navy: '#0e2a47', green: '#23a26d', mint: '#e7f6ef', yellow: '#ffc83d', bg: '#f6f9f7', ink: '#14263b', muted: '#5d6b7a' };
-const brand = (dark = false) => `<div style="display:flex;align-items:center;gap:16px">
-<div style="width:64px;height:64px;border-radius:18px;background:${B.green};display:flex;align-items:center;justify-content:center;color:#fff;font:800 30px Readex;box-shadow:0 8px 20px rgba(35,162,109,.35)"><span class="ltr">BS</span></div>
-<div style="line-height:1.15"><div class="ltr" style="font:700 30px Readex;color:${dark ? '#fff' : B.navy};text-align:right">Brothers School</div><div style="font:400 21px Readex;color:${dark ? 'rgba(255,255,255,.75)' : B.muted}">مدرسة الإخوة · أم البواقي</div></div></div>`;
+import { A } from './base.mjs';
+export const B = { navy: '#0f1b3d', green: '#f08a2c', mint: '#e6f2fc', yellow: '#f08a2c', blue: '#3d9be0', bg: '#f7fafd', ink: '#13203f', muted: '#5d6b7a' };
+const LOGO = A('logo-bs.png'), ICON = A('logo-bs-icon.png');
+const brand = (dark = false) => `<div style="display:flex;align-items:center;gap:18px">
+<div style="width:96px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(15,27,61,.18)"><img src="${ICON}" style="width:78px"></div>
+<div style="line-height:1.2"><div class="ltr" style="font:700 32px Readex;color:${dark ? '#fff' : B.navy};text-align:right">Brother's School</div><div style="font:400 23px Readex;color:${dark ? 'rgba(255,255,255,.75)' : B.muted}">مدرسة الإخوة · أم البواقي</div></div></div>`;
 const blobs = (H) => `<div style="position:absolute;width:620px;height:620px;border-radius:50%;background:${B.mint};top:-220px;left:-200px"></div>
-<div style="position:absolute;width:380px;height:380px;border-radius:50%;background:#fff4d6;bottom:${H > 1400 ? 120 : -120}px;right:-140px"></div>
-<svg style="position:absolute;top:120px;left:90px;opacity:.5" width="180" height="120"><g fill="${B.green}">${Array.from({ length: 24 }, (_, i) => `<circle cx="${(i % 6) * 30 + 10}" cy="${Math.floor(i / 6) * 30 + 10}" r="4"/>`).join('')}</g></svg>`;
+<div style="position:absolute;width:380px;height:380px;border-radius:50%;background:#fde9d6;bottom:${H > 1400 ? 120 : -120}px;right:-140px"></div>
+<svg style="position:absolute;top:120px;left:90px;opacity:.5" width="180" height="120"><g fill="${B.blue}">${Array.from({ length: 24 }, (_, i) => `<circle cx="${(i % 6) * 30 + 10}" cy="${Math.floor(i / 6) * 30 + 10}" r="4"/>`).join('')}</g></svg>`;
 const foot = (H) => `<div style="position:absolute;bottom:${H > 1400 ? 250 : 56}px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:500 27px Readex;color:${B.navy}">
-<span style="background:${B.navy};color:#fff;padding:16px 34px;border-radius:100px">📞 <bdi>0657190203</bdi></span><span>📍 حي تاقوفت، أم البواقي</span></div>`;
+<span style="background:${B.navy};color:#fff;padding:16px 34px;border-radius:100px">📞 <bdi>0657190203</bdi></span><span class="ltr" style="color:${B.blue}">brothersschool.com</span></div>`;
 const css = `body{background:${B.bg};color:${B.ink}}
-.tag{display:inline-block;background:${B.yellow};color:${B.navy};font:600 26px Readex;padding:10px 26px;border-radius:100px}
+.tag{display:inline-block;background:${B.yellow};color:#fff;font:600 26px Readex;padding:10px 26px;border-radius:100px}
 .h{font:800 80px Kufi;line-height:1.3;color:${B.navy}}
 .h em{font-style:normal;color:${B.green}}
 .sub{font:300 32px Readex;color:${B.muted};line-height:1.6}`;
@@ -35,16 +37,16 @@ ${foot(H)}`) };
 export function statement({ tag, title, sub, emoji, story = false }) {
   const W = 1080, H = story ? 1920 : 1350;
   return { w: W, h: H, html: page(W, H, css + `body{background:${B.navy}}`, `
-<div style="position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(35,162,109,.55),transparent 65%);top:-250px;left:-300px"></div>
-<div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,61,.25),transparent 65%);bottom:-150px;right:-150px"></div>
+<div style="position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(61,155,224,.55),transparent 65%);top:-250px;left:-300px"></div>
+<div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(240,138,44,.3),transparent 65%);bottom:-150px;right:-150px"></div>
 <div style="position:absolute;top:${story ? 220 : 70}px;right:72px">${brand(true)}</div>
 <div style="position:absolute;top:50%;transform:translateY(-55%);right:80px;left:80px">
-<div style="font-size:${story ? 170 : 120}px;margin-bottom:20px">${emoji}</div>
+<div data-emoji style="font-size:${story ? 170 : 120}px;margin-bottom:20px;display:inline-block">${emoji}</div>
 <span class="tag">${tag}</span>
 <div class="h" style="color:#fff;margin-top:26px;font-size:${story ? 104 : 84}px">${title}</div>
 <div class="sub" style="color:rgba(255,255,255,.8);margin-top:20px;font-size:${story ? 40 : 32}px">${sub}</div></div>
 <div style="position:absolute;bottom:${story ? 260 : 64}px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;font:500 28px Readex;color:#fff">
-<span style="background:${B.yellow};color:${B.navy};padding:16px 36px;border-radius:100px;font-weight:600">سجّلوا الآن · <bdi>0657190203</bdi></span><span style="opacity:.8">📍 تاقوفت، أم البواقي</span></div>`) };
+<span style="background:${B.yellow};color:#fff;padding:16px 36px;border-radius:100px;font-weight:600">سجّلوا الآن · <bdi>0657190203</bdi></span><span class="ltr" style="opacity:.85">brothersschool.com</span></div>`) };
 }
 
 // Carousel: cover / tip / end
@@ -59,11 +61,11 @@ export function tipCover({ tag, title, sub, emoji, n }) {
 export function tip({ i, n, emoji, title, body }) {
   const W = 1080, H = 1350;
   return { w: W, h: H, html: page(W, H, css, `
-<div style="position:absolute;top:0;right:0;width:100%;height:14px;background:linear-gradient(90deg,${B.yellow},${B.green})"></div>
-<div style="position:absolute;top:80px;right:80px;font:800 220px Kufi;color:#d4efe2;line-height:1">${i}</div>
+<div style="position:absolute;top:0;right:0;width:100%;height:14px;background:linear-gradient(90deg,${B.blue},${B.green})"></div>
+<div style="position:absolute;top:80px;right:80px;font:800 220px Kufi;color:#dcebf8;line-height:1">${i}</div>
 <div style="position:absolute;top:110px;left:80px;font-size:120px">${emoji}</div>
 <div style="position:absolute;top:56%;transform:translateY(-50%);right:80px;left:80px"><div class="h" style="font-size:80px">${title}</div>
 <div style="margin-top:40px;background:#fff;border-radius:28px;padding:36px 40px;box-shadow:0 12px 34px rgba(14,42,71,.08);border-right:10px solid ${B.green}"><div class="sub" style="font-size:38px;color:${B.ink};line-height:1.75">${body}</div></div></div>
 <div style="position:absolute;bottom:-60px;left:-40px;font-size:340px;opacity:.07;transform:rotate(-12deg)">${emoji}</div>
-<div style="position:absolute;bottom:60px;left:80px;right:80px;display:flex;justify-content:space-between;font:500 24px Readex;color:${B.muted}"><span>${i} / ${n}</span><span class="ltr">Brothers School</span></div>`) };
+<div style="position:absolute;bottom:60px;left:80px;right:80px;display:flex;justify-content:space-between;font:500 24px Readex;color:${B.muted}"><span>${i} / ${n}</span><span class="ltr">brothersschool.com</span></div>`) };
 }
