@@ -151,8 +151,15 @@ def reply():
             elif r['type'] == 'ig_comment':
                 meta.call(f"{r['id']}/replies", {'message': r['message']}, token=pg['token'], post=True)
             elif r['type'] in ('fb_dm', 'ig_dm'):
-                meta.call(f"{pg['id']}/messages", {'recipient': json.dumps({'id': r['to']}), 'messaging_type': 'RESPONSE',
-                                                    'message': json.dumps({'text': r['message']}, ensure_ascii=False)}, token=pg['token'], post=True)
+                body = {'recipient': json.dumps({'id': r['to']}), 'messaging_type': 'RESPONSE',
+                        'message': json.dumps({'text': r['message']}, ensure_ascii=False)}
+                try:
+                    meta.call(f"{pg['id']}/messages", body, token=pg['token'], post=True)
+                except Exception as e1:
+                    if r['type'] != 'ig_dm':
+                        raise
+                    print(r['brand'], 'ig_dm via page failed:', str(e1)[:160].replace(r['message'], '…'), '-> trying IG endpoint')
+                    meta.call(f"{pg['ig']}/messages", body, token=pg['token'], post=True)
             done.append(h(r['id'])); ok += 1
             time.sleep(2)
         except Exception as e:
