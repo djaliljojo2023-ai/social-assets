@@ -1,227 +1,227 @@
 [
- {
-  "id": "test-1203-faq",
-  "brand": "marouchka",
-  "at": "2026-12-03T14:38:00+01:00",
-  "approved": true,
-  "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/marouchka/m10-faq.jpg",
-  "caption": "هل تفكّر في نشر كتابك الأول؟ ✍️📚\n\nقبل أن تخطو الخطوة، إليك إجابات أكثر الأسئلة التي يطرحها المؤلفون:\n✅ هل أحتفظ بحقوقي؟ نعم، بعقود واضحة\n✅ ما هو ISBN؟ رقم دولي لكتابك، ونتكفّل باستخراجه\n✅ كم بيع من كتابي؟ تتابع ذلك من بوابة المؤلفين\n\n📩 راسلنا على واتساب: 0697717050\n🌐 editionsmarouchka.com\n🛒 marouchkashop.com\n\n#ماروشكا_للطباعة_والنشر_والتوزيع #نشر_كتاب #كتابي_الأول #مؤلفين #دار_نشر #كتب #قراءة #الجزائر #كتاب_جزائريين",
-  "networks": [
-   "facebook",
-   "instagram"
-  ]
- },
- {
-  "id": "m-1204-feed",
-  "brand": "marouchka",
-  "at": "2026-12-04T13:00:00+01:00",
-  "kind": "carousel",
-  "media": [
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-0.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-1.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-2.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-3.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-4.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-5.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-end.jpg"
-  ],
-  "caption": "✨📚 أحدث إصدارات دار ماروشكا\n\n1️⃣ دولان · عبير لحرش\n2️⃣ ساعة قبل الموت · لينا حريشة\n3️⃣ عهد · ردينة بوخاري\n4️⃣ الترجمة الأدبية: قضايا ورهانات\n5️⃣ من الرماد ولدت الأخصائية · خولة بوحديد\n\nاسحب لتتعرّف على كل كتاب ←\nأيّها ستقرأ أولاً؟ 👇\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#جديد #إصدارات_جديدة #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1204-story",
-  "brand": "marouchka",
-  "at": "2026-12-04T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1204-reel",
-  "brand": "marouchka",
-  "at": "2026-12-04T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-reel.mp4",
-  "caption": "🎹 طبيب نفسي، عيادة هادئة، واتصال من صديقة قديمة يقلب كل شيء…\n\n«دولان» أحدث إصداراتنا، للكاتبة عبير لحرش 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1205-feed",
-  "brand": "marouchka",
-  "at": "2026-12-05T13:00:00+01:00",
-  "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-feed.jpg",
-  "caption": "🎹 «دولان»، أحدث إصدارات دار ماروشكا\n\nماجد مطراني طبيب ومعالج نفسي يمتلك عيادة خاصة. في أحد الأيام يتلقى اتصالاً من عايدة، صديقة قديمة، تخبره بمشكلة تعاني منها أختها وتطلب منه مقابلتها… ومن هنا تبدأ الحكاية 🖤\n\nرواية نفسية للكاتبة عبير لحرش 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#دولان #رواية_نفسية #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1205-story",
-  "brand": "marouchka",
-  "at": "2026-12-05T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1205-reel",
-  "brand": "marouchka",
-  "at": "2026-12-05T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-reel.mp4",
-  "caption": "⏳ ساعة واحدة تفصل إيليريا عن مصيرها الحقيقي…\n\n«ساعة قبل الموت» للكاتبة لينا حريشة 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1206-feed",
-  "brand": "marouchka",
-  "at": "2026-12-06T13:00:00+01:00",
-  "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-feed.jpg",
-  "caption": "⏳ «ساعة قبل الموت»\n\nتجد إيليريا نفسها في رحلة حافلة بالمخاطر، مجبرة على جمع شظايا غامضة تحمل أسراراً أكبر مما تتخيّل. وفي كل مرة تقترب خطوة من خطر يترصّدها في الظل… حتى المواجهة الأخيرة 🗝️\n\nرواية للكاتبة لينا حريشة 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ساعة_قبل_الموت #فانتازيا #مغامرة #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1206-story",
-  "brand": "marouchka",
-  "at": "2026-12-06T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1206-reel",
-  "brand": "marouchka",
-  "at": "2026-12-06T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-reel.mp4",
-  "caption": "💔 بعض الوعود لا يمحوها الفراق…\n\n«عهد» للكاتبة ردينة بوخاري 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1207-feed",
-  "brand": "marouchka",
-  "at": "2026-12-07T13:00:00+01:00",
-  "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-feed.jpg",
-  "caption": "💔 «عهد»\n\nحكاية مؤثرة عن حب ترك أثره في القلب، وعن ذكريات جميلة بقيت حيّة رغم قسوة الفراق. رواية تلامس المشاعر وتذكّرنا بأن بعض التفاصيل لا يغيّبها الزمن مهما ابتعدت الأيام 🕰️\n\nللكاتبة ردينة بوخاري 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#عهد #رواية_رومانسية #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1207-story",
-  "brand": "marouchka",
-  "at": "2026-12-07T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1207-reel",
-  "brand": "marouchka",
-  "at": "2026-12-07T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-reel.mp4",
-  "caption": "🦋 «الإنسان لا يُبنى بالصدفة…»\n\n«من الرماد ولدت الأخصائية» للأخصائية النفسية خولة بوحديد، دليل لرحلة الشفاء والنمو الذاتي 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1208-feed",
-  "brand": "marouchka",
-  "at": "2026-12-08T13:00:00+01:00",
-  "kind": "carousel",
-  "media": [
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-0.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-1.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-2.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-3.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-4.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-5.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-end.jpg"
-  ],
-  "caption": "📚 كتب جديدة تستحق مكاناً في مكتبتك\n\n📘 ما جهلنا من لساننا العربي · عبد الباقي بعطوش\n💛 قلب يوسفي · منية بومرزاق\n💜 بنفسج الروح · خديجة سندس حمادوش\n⚖️ من الصفر إلى العدالة · نشوى حنكة\n✨ أنثى ثرية\n\nاسحب للتفاصيل ←\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#إصدارات_2026 #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1208-story",
-  "brand": "marouchka",
-  "at": "2026-12-08T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1208-reel",
-  "brand": "marouchka",
-  "at": "2026-12-08T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-reel.mp4",
-  "caption": "📘 لكل شيء تستعمله يومياً اسم فصيح لا تعرفه!\n\n«ما جهلنا من لساننا العربي» للأستاذ عبد الباقي بعطوش\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1209-feed",
-  "brand": "marouchka",
-  "at": "2026-12-09T13:00:00+01:00",
-  "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-feed.jpg",
-  "caption": "✍️ عندك مخطوطة تنتظر في الدرج؟\n\nفي دار ماروشكا نرافق كتابك من المخطوطة إلى القارئ:\n1️⃣ قراءة المخطوطة\n2️⃣ تدقيق لغوي وإخراج فني\n3️⃣ تصميم غلاف احترافي\n4️⃣ ردمك (ISBN) وإيداع قانوني\n5️⃣ طباعة عالية الجودة\n6️⃣ توزيع ومتجر إلكتروني\n\nحلمك ممكن، وأول خطوة رسالة واحدة 📩\nواتساب: 0697717050\n🌐 editionsmarouchka.com\n\n#نشر_كتاب #كتابي_الأول #مؤلفين #دار_نشر #ماروشكا_للطباعة_والنشر_والتوزيع #الجزائر",
-  "approved": false
- },
- {
-  "id": "m-1209-story",
-  "brand": "marouchka",
-  "at": "2026-12-09T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1209-reel",
-  "brand": "marouchka",
-  "at": "2026-12-09T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-reel.mp4",
-  "caption": "✍️ مخطوطتك تستحق أن تُقرأ.\n\nنرافقك من المخطوطة إلى القارئ: تدقيق، إخراج، غلاف، ردمك، طباعة وتوزيع.\n📩 واتساب: 0697717050\n\n#نشر_كتاب #كتابي_الأول #مؤلفين #ماروشكا_للطباعة_والنشر_والتوزيع",
-  "approved": false
- },
- {
-  "id": "m-1210-feed",
-  "brand": "marouchka",
-  "at": "2026-12-10T13:00:00+01:00",
-  "kind": "carousel",
-  "media": [
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-0.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-1.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-2.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-3.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-4.jpg",
-   "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-end.jpg"
-  ],
-  "caption": "🔍🖤 لعشّاق الغموض والتشويق\n\nسلسلة «أنارشي» البوليسية:\n1️⃣ جريمة الغرفة المغلقة\n2️⃣ لغز ديفالي\n3️⃣ سفاح العاصمة\nومعها «ملكة الدمى» من أدب الرعب 🪆\n\nهل تجرؤ على قراءتها ليلاً؟ 👀\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#روايات_بوليسية #رعب #غموض #أنارشي #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- },
- {
-  "id": "m-1210-story",
-  "brand": "marouchka",
-  "at": "2026-12-10T20:00:00+01:00",
-  "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-story.jpg",
-  "caption": "",
-  "approved": false
- },
- {
-  "id": "m-1210-reel",
-  "brand": "marouchka",
-  "at": "2026-12-10T21:00:00+01:00",
-  "kind": "video",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-reel.mp4",
-  "caption": "🔍 ثلاث جرائم… هل تكشف القاتل قبل المحقق؟\n\nسلسلة «أنارشي» البوليسية: جريمة الغرفة المغلقة، لغز ديفالي، سفاح العاصمة 🖤\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#روايات_بوليسية #أنارشي #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
-  "approved": false
- }
+  {
+    "id": "test-1203-faq",
+    "brand": "marouchka",
+    "at": "2026-12-03T14:38:00+01:00",
+    "approved": true,
+    "kind": "image",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/marouchka/m10-faq.jpg",
+    "caption": "هل تفكّر في نشر كتابك الأول؟ ✍️📚\n\nقبل أن تخطو الخطوة، إليك إجابات أكثر الأسئلة التي يطرحها المؤلفون:\n✅ هل أحتفظ بحقوقي؟ نعم، بعقود واضحة\n✅ ما هو ISBN؟ رقم دولي لكتابك، ونتكفّل باستخراجه\n✅ كم بيع من كتابي؟ تتابع ذلك من بوابة المؤلفين\n\n📩 راسلنا على واتساب: 0697717050\n🌐 editionsmarouchka.com\n🛒 marouchkashop.com\n\n#ماروشكا_للطباعة_والنشر_والتوزيع #نشر_كتاب #كتابي_الأول #مؤلفين #دار_نشر #كتب #قراءة #الجزائر #كتاب_جزائريين",
+    "networks": [
+      "facebook",
+      "instagram"
+    ]
+  },
+  {
+    "id": "m-1204-feed",
+    "brand": "marouchka",
+    "at": "2026-12-04T13:00:00+01:00",
+    "kind": "carousel",
+    "media": [
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-0.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-1.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-2.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-3.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-4.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-5.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-feed-end.jpg"
+    ],
+    "caption": "✨📚 أحدث إصدارات دار ماروشكا\n\n1️⃣ دولان · عبير لحرش\n2️⃣ ساعة قبل الموت · لينا حريشة\n3️⃣ عهد · ردينة بوخاري\n4️⃣ الترجمة الأدبية: قضايا ورهانات\n5️⃣ من الرماد ولدت الأخصائية · خولة بوحديد\n\nاسحب لتتعرّف على كل كتاب ←\nأيّها ستقرأ أولاً؟ 👇\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#جديد #إصدارات_جديدة #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1204-story",
+    "brand": "marouchka",
+    "at": "2026-12-04T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1204-reel",
+    "brand": "marouchka",
+    "at": "2026-12-04T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1204-reel.mp4",
+    "caption": "🎹 طبيب نفسي، عيادة هادئة، واتصال من صديقة قديمة يقلب كل شيء…\n\n«دولان» أحدث إصداراتنا، للكاتبة عبير لحرش 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1205-feed",
+    "brand": "marouchka",
+    "at": "2026-12-05T13:00:00+01:00",
+    "kind": "image",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-feed.jpg",
+    "caption": "🎹 «دولان»، أحدث إصدارات دار ماروشكا\n\nماجد مطراني طبيب ومعالج نفسي يمتلك عيادة خاصة. في أحد الأيام يتلقى اتصالاً من عايدة، صديقة قديمة، تخبره بمشكلة تعاني منها أختها وتطلب منه مقابلتها… ومن هنا تبدأ الحكاية 🖤\n\nرواية نفسية للكاتبة عبير لحرش 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#دولان #رواية_نفسية #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1205-story",
+    "brand": "marouchka",
+    "at": "2026-12-05T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1205-reel",
+    "brand": "marouchka",
+    "at": "2026-12-05T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1205-reel.mp4",
+    "caption": "⏳ ساعة واحدة تفصل إيليريا عن مصيرها الحقيقي…\n\n«ساعة قبل الموت» للكاتبة لينا حريشة 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1206-feed",
+    "brand": "marouchka",
+    "at": "2026-12-06T13:00:00+01:00",
+    "kind": "image",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-feed.jpg",
+    "caption": "⏳ «ساعة قبل الموت»\n\nتجد إيليريا نفسها في رحلة حافلة بالمخاطر، مجبرة على جمع شظايا غامضة تحمل أسراراً أكبر مما تتخيّل. وفي كل مرة تقترب خطوة من خطر يترصّدها في الظل… حتى المواجهة الأخيرة 🗝️\n\nرواية للكاتبة لينا حريشة 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ساعة_قبل_الموت #فانتازيا #مغامرة #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1206-story",
+    "brand": "marouchka",
+    "at": "2026-12-06T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1206-reel",
+    "brand": "marouchka",
+    "at": "2026-12-06T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1206-reel.mp4",
+    "caption": "💔 بعض الوعود لا يمحوها الفراق…\n\n«عهد» للكاتبة ردينة بوخاري 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1207-feed",
+    "brand": "marouchka",
+    "at": "2026-12-07T13:00:00+01:00",
+    "kind": "image",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-feed.jpg",
+    "caption": "💔 «عهد»\n\nحكاية مؤثرة عن حب ترك أثره في القلب، وعن ذكريات جميلة بقيت حيّة رغم قسوة الفراق. رواية تلامس المشاعر وتذكّرنا بأن بعض التفاصيل لا يغيّبها الزمن مهما ابتعدت الأيام 🕰️\n\nللكاتبة ردينة بوخاري 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#عهد #رواية_رومانسية #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1207-story",
+    "brand": "marouchka",
+    "at": "2026-12-07T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1207-reel",
+    "brand": "marouchka",
+    "at": "2026-12-07T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1207-reel.mp4",
+    "caption": "🦋 «الإنسان لا يُبنى بالصدفة…»\n\n«من الرماد ولدت الأخصائية» للأخصائية النفسية خولة بوحديد، دليل لرحلة الشفاء والنمو الذاتي 📖\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1208-feed",
+    "brand": "marouchka",
+    "at": "2026-12-08T13:00:00+01:00",
+    "kind": "carousel",
+    "media": [
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-0.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-1.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-2.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-3.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-4.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-5.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-feed-end.jpg"
+    ],
+    "caption": "📚 كتب جديدة تستحق مكاناً في مكتبتك\n\n📘 ما جهلنا من لساننا العربي · عبد الباقي بعطوش\n💛 قلب يوسفي · منية بومرزاق\n💜 بنفسج الروح · خديجة سندس حمادوش\n⚖️ من الصفر إلى العدالة · نشوى حنكة\n✨ أنثى ثرية\n\nاسحب للتفاصيل ←\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#إصدارات_2026 #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1208-story",
+    "brand": "marouchka",
+    "at": "2026-12-08T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1208-reel",
+    "brand": "marouchka",
+    "at": "2026-12-08T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1208-reel.mp4",
+    "caption": "📘 لكل شيء تستعمله يومياً اسم فصيح لا تعرفه!\n\n«ما جهلنا من لساننا العربي» للأستاذ عبد الباقي بعطوش\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #reels #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1209-feed",
+    "brand": "marouchka",
+    "at": "2026-12-09T13:00:00+01:00",
+    "kind": "image",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-feed.jpg",
+    "caption": "✍️ عندك مخطوطة تنتظر في الدرج؟\n\nفي دار ماروشكا نرافق كتابك من المخطوطة إلى القارئ:\n1️⃣ قراءة المخطوطة\n2️⃣ تدقيق لغوي وإخراج فني\n3️⃣ تصميم غلاف احترافي\n4️⃣ ردمك (ISBN) وإيداع قانوني\n5️⃣ طباعة عالية الجودة\n6️⃣ توزيع ومتجر إلكتروني\n\nحلمك ممكن، وأول خطوة رسالة واحدة 📩\nواتساب: 0697717050\n🌐 editionsmarouchka.com\n\n#نشر_كتاب #كتابي_الأول #مؤلفين #دار_نشر #ماروشكا_للطباعة_والنشر_والتوزيع #الجزائر",
+    "approved": true
+  },
+  {
+    "id": "m-1209-story",
+    "brand": "marouchka",
+    "at": "2026-12-09T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1209-reel",
+    "brand": "marouchka",
+    "at": "2026-12-09T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1209-reel.mp4",
+    "caption": "✍️ مخطوطتك تستحق أن تُقرأ.\n\nنرافقك من المخطوطة إلى القارئ: تدقيق، إخراج، غلاف، ردمك، طباعة وتوزيع.\n📩 واتساب: 0697717050\n\n#نشر_كتاب #كتابي_الأول #مؤلفين #ماروشكا_للطباعة_والنشر_والتوزيع",
+    "approved": true
+  },
+  {
+    "id": "m-1210-feed",
+    "brand": "marouchka",
+    "at": "2026-12-10T13:00:00+01:00",
+    "kind": "carousel",
+    "media": [
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-0.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-1.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-2.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-3.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-4.jpg",
+      "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-feed-end.jpg"
+    ],
+    "caption": "🔍🖤 لعشّاق الغموض والتشويق\n\nسلسلة «أنارشي» البوليسية:\n1️⃣ جريمة الغرفة المغلقة\n2️⃣ لغز ديفالي\n3️⃣ سفاح العاصمة\nومعها «ملكة الدمى» من أدب الرعب 🪆\n\nهل تجرؤ على قراءتها ليلاً؟ 👀\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#روايات_بوليسية #رعب #غموض #أنارشي #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  },
+  {
+    "id": "m-1210-story",
+    "brand": "marouchka",
+    "at": "2026-12-10T20:00:00+01:00",
+    "kind": "story",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-story.jpg",
+    "caption": "",
+    "approved": true
+  },
+  {
+    "id": "m-1210-reel",
+    "brand": "marouchka",
+    "at": "2026-12-10T21:00:00+01:00",
+    "kind": "video",
+    "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w1b/m-1210-reel.mp4",
+    "caption": "🔍 ثلاث جرائم… هل تكشف القاتل قبل المحقق؟\n\nسلسلة «أنارشي» البوليسية: جريمة الغرفة المغلقة، لغز ديفالي، سفاح العاصمة 🖤\n\n🛒 اطلبه من: marouchkashop.com\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#روايات_بوليسية #أنارشي #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #booktok #bookstagram",
+    "approved": true
+  }
 ]
