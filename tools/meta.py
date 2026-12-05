@@ -94,7 +94,13 @@ def ig_publish(page, kind, media, caption):
             p['image_url'] = media
         cid = call(f'{ig}/media', p, token=t, post=True)['id']
     ig_wait(cid, t)
-    return call(f'{ig}/media_publish', {'creation_id': cid}, token=t, post=True)['id']
+    for attempt in range(6):
+        try:
+            return call(f'{ig}/media_publish', {'creation_id': cid}, token=t, post=True)['id']
+        except RuntimeError as e:
+            if '9007' not in str(e) or attempt == 5:
+                raise
+            time.sleep(10)  # container not ready yet
 
 
 def fb_publish(page, kind, media, caption):
