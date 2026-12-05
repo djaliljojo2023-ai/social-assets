@@ -1,0 +1,17 @@
+name: read-posts
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/read-posts.yml', 'tools/read_posts.py']
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools && python3 read_posts.py && mv posts.json ..
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: {name: posts, path: posts.json, retention-days: 3}
