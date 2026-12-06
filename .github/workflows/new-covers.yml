@@ -1,0 +1,18 @@
+name: new-covers
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/new-covers.txt', '.github/workflows/new-covers.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p shop/new-covers
+          while IFS=$'\t' read -r n u; do curl -sfL -o "shop/new-covers/$n.jpg" "$u" || echo "fail $n"; done < tools/new-covers.txt
+          ls shop/new-covers | wc -l
+          git config user.name github-actions; git config user.email actions@github.com
+          git add shop/new-covers && git commit -qm "covers for new shop products" && git push -q
