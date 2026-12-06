@@ -1,0 +1,18 @@
+name: fetch-media
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/media-ids.txt', 'tools/fetch_media.py', '.github/workflows/fetch-media.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools && ln -s ../data data && python3 fetch_media.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add data/media && git commit -qm "media of selected Marouchka posts" && git push -q
