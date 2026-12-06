@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd tools && ln -s ../data data && python3 fetch_media.py
+      - run: PYTHONPATH=tools python3 tools/fetch_media.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
       - run: |
