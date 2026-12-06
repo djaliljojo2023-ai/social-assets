@@ -13,7 +13,7 @@ zbuf = io.BytesIO(); z = zipfile.ZipFile(zbuf, 'w', zipfile.ZIP_STORED)
 index, n, errs = [], 0, 0
 for platform in ('messenger', 'instagram'):
     try:
-        convs = walk(f'{pid}/conversations', {'platform': platform, 'fields': 'id,updated_time', 'limit': 50}, t, 400)
+        convs = walk(f'{pid}/conversations', {'platform': platform, 'fields': 'id,updated_time,participants', 'limit': 50}, t, 400)
     except Exception as e:
         print(platform, 'conversations error', str(e)[:120]); continue
     print(platform, 'conversations', len(convs))
@@ -39,7 +39,8 @@ for platform in ('messenger', 'instagram'):
                 name = f'{n:04d}.jpg'; z.writestr(name, b.getvalue()); n += 1
                 ctx = [dict(me=x.get('from', {}).get('id') in own, text=(x.get('message') or '')[:300])
                        for x in msgs[max(0, k - 4):k + 4] if x.get('message')]
-                index.append(dict(file=name, platform=platform, conv=ci, from_page=mine, at=m.get('created_time'),
+                who = [x.get('name') or x.get('username') for x in cv.get('participants', {}).get('data', []) if x.get('id') not in own]
+                index.append(dict(file=name, platform=platform, conv=ci, who=who, from_page=mine, at=m.get('created_time'),
                                   text=(m.get('message') or '')[:300], context=ctx, size=im.size))
 z.writestr('index.json', json.dumps(index, ensure_ascii=False))
 z.close()
