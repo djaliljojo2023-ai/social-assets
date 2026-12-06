@@ -8,47 +8,46 @@ const css1 = `
 #r{background:radial-gradient(ellipse at 30% 60%,#3a1420 0%,#1a0b12 45%,#0b0709 100%);color:#fff}
 .dust{position:absolute;inset:0;background-image:radial-gradient(#d9b56a 1px,transparent 1.5px);background-size:46px 46px;opacity:.10}
 .glow{position:absolute;left:120px;top:60px;width:620px;height:420px;border-radius:50%;background:radial-gradient(#d9b56a55,transparent 65%);filter:blur(20px)}
-.bk{position:absolute;top:56%;width:190px;height:285px;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:0 30px 50px #000c,0 0 0 1px #ffffff14}
+.bk{position:absolute;top:50%;width:170px;height:255px;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:0 30px 50px #000c,0 0 0 1px #ffffff14}
 .bk img{width:100%;height:100%;object-fit:cover}
 .bk:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0006 0,#0000 6%,#fff2 8%,#0000 12%)}
-.txt{position:absolute;right:110px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.txt{position:absolute;right:110px;top:100px;bottom:100px;width:760px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .tag{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;font:600 22px Readex;color:#d9b56a;letter-spacing:1px}
 .tag:before{content:'';width:44px;height:2px;background:#d9b56a}
-h1{font:700 76px/1.15 Messiri;}
+h1{font:700 58px/1.2 Messiri;white-space:nowrap}
 h1 em{font-style:normal;color:#e8c77f}
-p{font:300 25px/1.6 Readex;color:#e9dfe3}
+p{font:300 24px/1.5 Readex;color:#e9dfe3}
 .row{display:flex;gap:18px;align-items:center;margin-top:8px}
 .cta{background:linear-gradient(135deg,#e8c77f,#b98d3e);color:#1a0b12;font:700 26px Readex;padding:14px 38px;border-radius:40px;box-shadow:0 10px 30px #d9b56a44}
 .note{font:400 20px Readex;color:#cbb9c0}
 .logo{position:absolute;right:110px;top:34px;opacity:.95}`;
 const s1 = page(W, H, css1, `<div class="dust"></div><div class="glow"></div>
-${book(fan[0],40,-14,1,.84)}${book(fan[1],150,-9,2,.9)}${book(fan[2],268,-4,3,.97)}${book(fan[3],395,0,7,1.06)}${book(fan[4],522,4,3,.97)}${book(fan[5],640,9,2,.9)}${book(fan[6],750,14,1,.84)}
-<div class="txt"><div class="tag">جديد ماروشكا</div><h1>حكايات <em>تستحق</em><br>أن تُقرأ</h1><p>أحدث إصدارات دار ماروشكا، بين يديك الآن.</p>
-<div class="row"><span class="cta">تسوّق الآن</span></div><span class="note">🚚 التوصيل لكل الولايات • الدفع عند الاستلام</span></div>`);
+${book(fan[0],30,-14,1,.84)}${book(fan[1],125,-9,2,.9)}${book(fan[2],225,-4,3,.97)}${book(fan[3],330,0,7,1.06)}${book(fan[4],435,4,3,.97)}${book(fan[5],535,9,2,.9)}${book(fan[6],630,14,1,.84)}
+<div class="txt"><div class="tag">جديد ماروشكا</div><h1>حكايات <em>تستحق</em> أن تُقرأ</h1><p>أحدث إصدارات دار ماروشكا، بين يديك الآن.</p>
+<div class="row"><span class="cta">تسوّق الآن</span><span class="note">🚚 التوصيل لكل الولايات • الدفع عند الاستلام</span></div></div>`);
 
 const css2 = `
 #r{background:#f6efe4;color:#2a1418}
 .paper{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 0,#f6efe4 50%,#eadfcd 100%)}
 .band{position:absolute;left:0;top:0;bottom:0;width:640px;background:linear-gradient(160deg,#6e1424,#3d0a14);clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
-.ms{position:absolute;left:70px;top:90px;width:250px;height:330px;background:#fffdf8;transform:rotate(-8deg);box-shadow:0 20px 40px #0006;padding:34px 28px}
+.ms{position:absolute;left:90px;top:115px;width:210px;height:270px;background:#fffdf8;transform:rotate(-8deg);box-shadow:0 20px 40px #0006;padding:34px 28px}
 .ms i{display:block;height:7px;background:#d9cbb4;border-radius:4px;margin:12px 0}
 .arrow{position:absolute;left:300px;top:225px;font:700 70px Readex;color:#e8c77f}
-.bk{position:absolute;left:360px;top:70px;width:230px;height:345px;border-radius:3px 8px 8px 3px;overflow:hidden;transform:rotate(6deg);box-shadow:0 30px 50px #000a}
+.bk{position:absolute;left:350px;top:100px;width:200px;height:300px;border-radius:3px 8px 8px 3px;overflow:hidden;transform:rotate(6deg);box-shadow:0 30px 50px #000a}
 .bk img{width:100%;height:100%;object-fit:cover}
-.txt{position:absolute;right:110px;top:0;bottom:0;width:760px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.txt{position:absolute;right:110px;top:100px;bottom:100px;width:800px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .tag{font:600 22px Readex;color:#8a1c2e;letter-spacing:1px}
-h1{font:700 70px/1.18 Messiri}
+h1{font:700 56px/1.2 Messiri}
 h1 em{font-style:normal;color:#8a1c2e}
-.steps{display:flex;gap:14px;margin-top:6px}
+.steps{display:flex;gap:14px;margin-top:6px;align-items:center}
 .steps span{border:2px solid #8a1c2e;color:#8a1c2e;font:600 22px Readex;padding:8px 22px;border-radius:30px}
-.wa{display:flex;gap:14px;align-items:center;margin-top:10px;font:500 24px Readex}
+.wa{display:flex;gap:12px;align-items:center;margin-right:16px;font:500 24px Readex}
 .wa b{background:#25D366;color:#fff;padding:10px 26px;border-radius:30px;font:700 26px Readex}`;
 const s2 = page(W, H, css2, `<div class="paper"></div><div class="band"></div>
 <div class="ms">${'<i style="width:'+[90,100,80,95,70,100,85,60,95,75].map(x=>x+'%"></i><i style="width:').join('')+'40%"></i>'}</div>
 <div class="bk"><img src="${A('cf/mina-ramad-oulidate-alakhissaiya.png')}"></div>
 <div class="txt"><div class="tag">انشر معنا</div><h1>حوّل مخطوطك إلى <em>كتاب</em><br>بين أيدي القرّاء</h1>
-<div class="steps"><span>طباعة</span><span>نشر</span><span>توزيع</span></div>
-<div class="wa">تواصل معنا عبر واتساب <b><bdi>0697 71 70 50</bdi></b></div></div>`);
+<div class="steps"><span>طباعة</span><span>نشر</span><span>توزيع</span><div class="wa">واتساب <b><bdi>0697 71 70 50</bdi></b></div></div></div>`);
 
 import fs from 'fs';
 const wall0 = ['dolan','sa3a-9abla-lmawt','3ahd','banafsadj-elroh','ounthatharya','9alb-youssoufi','ana-lona-tyzyry','echoes-of-deceit','aktfyt-bk','rhl-alhya','nara-2','alshta-yktb','therapy-session','ynar-oalghol','ashaaar-almskany','thor-alzyton','klb-ynzf-hrofa','ana-bynkm','alsmfony-alaashryn','lmatha-lanh-yhbna','semicolon','the-knit-killer','aatrafat-sry','5-ass-llnjah'];
@@ -58,9 +57,9 @@ const css3 = `
 .wall{position:absolute;left:-60px;top:-80px;display:grid;grid-template-columns:repeat(12,150px);gap:14px;transform:rotate(-8deg)}
 .wall img{width:150px;height:225px;object-fit:cover;border-radius:4px}
 .shade{position:absolute;inset:0;background:linear-gradient(270deg,#0d0a0c 0%,#0d0a0cf2 38%,#0d0a0c99 62%,#0d0a0c33 100%)}
-.txt{position:absolute;right:110px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.txt{position:absolute;right:110px;top:100px;bottom:100px;width:760px;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .tag{font:600 22px Readex;color:#d9b56a}
-h1{font:700 74px/1.15 Messiri}
+h1{font:700 62px/1.18 Messiri}
 h1 em{font-style:normal;color:#e8c77f}
 .f{display:flex;gap:16px;margin-top:8px}
 .f div{background:#ffffff10;border:1px solid #ffffff2a;border-radius:16px;padding:14px 22px;font:500 23px Readex}
