@@ -1,5 +1,5 @@
 import { page, render, close, A } from './base.mjs';
-const W = 1600, H = 520;
+const W = 1600, H = 500;
 const logoW = `<img src="${A('logo-m.png')}" style="height:70px;filter:brightness(0) invert(1)">`;
 const logoD = `<img src="${A('logo-m.png')}" style="height:70px;filter:brightness(0)">`;
 const fan = ['cf/3ahd.png','cf/dolan.png','nc/c50.jpg','cf/banafsadj-elroh.png','nc/c46.jpg','cf/sa3a-9abla-lmawt.png','cf/9alb-youssoufi.png'];
@@ -68,5 +68,11 @@ h1 em{font-style:normal;color:#e8c77f}
 const s3 = page(W, H, css3, `<div class="wall">${[...wall,...wall,...wall].slice(0,48).map(s=>`<img src="${A('cf/'+s+'.png')}">`).join('')}</div><div class="shade"></div>
 <div class="txt"><div class="tag">متجر ماروشكا لبيع الكتب</div><h1>مكتبتك تصلك<br>إلى <em>باب بيتك</em></h1>
 <div class="f"><div><b>🚚</b>التوصيل لكل الولايات</div><div><b>💵</b>الدفع عند الاستلام</div></div></div>`);
-await render([{w:W,h:H,html:s1,out:'out/slide1.jpg'},{w:W,h:H,html:s2,out:'out/slide2.jpg'},{w:W,h:H,html:s3,out:'out/slide3.jpg'}]);
+
+const M = (html, extra) => html.replace('</style>', extra + '</style>').replace(/width:1600px;height:500px/g,'width:1000px;height:500px');
+const mob1 = M(s1, `.bk{width:170px;height:255px}.txt{right:50px;width:520px}h1{font-size:72px}p{font-size:26px}.cta{font-size:28px}.note{font-size:21px}.glow{left:0}`)
+ .replace(/left:(\d+)px;z-index/g,(m,x)=>'left:'+Math.round(+x*0.42-10)+'px;z-index');
+const mob2 = M(s2, `.ms,.band{display:none}.bk{left:40px;top:80px;width:220px;height:330px}.txt{right:50px;width:640px}h1{font-size:60px}.wa{font-size:22px}`);
+const mob3 = M(s3, `.txt{right:50px;width:620px}.shade{background:linear-gradient(270deg,#0d0a0c 0%,#0d0a0cee 50%,#0d0a0c66 100%)}h1{font-size:72px}.f{flex-direction:column;align-items:flex-start;gap:10px}`);
+await render([{w:1000,h:500,html:mob1,out:'out/m1.jpg'},{w:1000,h:500,html:mob2,out:'out/m2.jpg'},{w:1000,h:500,html:mob3,out:'out/m3.jpg'},{w:W,h:H,html:s1,out:'out/slide1.jpg'},{w:W,h:H,html:s2,out:'out/slide2.jpg'},{w:W,h:H,html:s3,out:'out/slide3.jpg'}]);
 await close();
