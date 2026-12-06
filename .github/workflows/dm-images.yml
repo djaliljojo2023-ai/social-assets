@@ -1,0 +1,19 @@
+name: dm-images
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/dm_images.py', '.github/workflows/dm-images.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: PYTHONPATH=tools python3 tools/dm_images.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add inbox/dm-images.enc && git commit -qm "sealed DM images" && git pull -q --rebase && git push -q
