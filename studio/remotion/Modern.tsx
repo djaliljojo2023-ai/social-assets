@@ -9,7 +9,7 @@ const C = {ink: '#0f1016', ink2: '#1b1d27', gold: '#d8b36a', paper: '#f7f2ea', w
 
 export type Scene =
   | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string}
-  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string}
+  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean}
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
   | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
@@ -76,15 +76,17 @@ const Words: React.FC<{text: string; size: number; delay?: number; color?: strin
   );
 };
 
-const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string}> = ({src, w, delay = 6, accent}) => {
-  const f = useCurrentFrame(); const p = useIn(delay);
-  const ry = interpolate(p, [0, 1], [-38, -12]) + Math.sin(f / 22) * 3;
+// Spine side follows the book's language: Arabic books bind on the RIGHT, French/English on the LEFT.
+const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean}> = ({src, w, delay = 6, accent, ltr = false}) => {
+  const f = useCurrentFrame(); const p = useIn(delay); const k = ltr ? 1 : -1;
+  const ry = k * (interpolate(p, [0, 1], [-38, -12]) + Math.sin(f / 22) * 3);
+  const rad = ltr ? '6px 14px 14px 6px' : '14px 6px 6px 14px';
   return (
     <div style={{perspective: 1800, width: w}}>
       <div style={{position: 'relative', transform: `rotateY(${ry}deg) rotateX(4deg) translateY(${(1 - p) * 120 + Math.sin(f / 18) * 6}px) scale(${0.85 + 0.15 * p})`, opacity: p, transformStyle: 'preserve-3d'}}>
-        <Img src={src} style={{width: w, display: 'block', borderRadius: '6px 14px 14px 6px', boxShadow: `0 60px 90px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08), -30px 40px 120px -40px ${accent}`}} />
-        <div style={{position: 'absolute', inset: 0, borderRadius: '6px 14px 14px 6px', background: 'linear-gradient(100deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 18%, rgba(0,0,0,0) 80%, rgba(0,0,0,.25) 100%)'}} />
-        <div style={{position: 'absolute', top: 0, bottom: 0, left: 0, width: 16, background: 'linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.12), rgba(0,0,0,0))', borderRadius: '6px 0 0 6px'}} />
+        <Img src={src} style={{width: w, display: 'block', borderRadius: rad, boxShadow: `0 60px 90px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08), ${k * -30}px 40px 120px -40px ${accent}`}} />
+        <div style={{position: 'absolute', inset: 0, borderRadius: rad, background: `linear-gradient(${ltr ? 100 : 260}deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 18%, rgba(0,0,0,0) 80%, rgba(0,0,0,.25) 100%)`}} />
+        <div style={{position: 'absolute', top: 0, bottom: 0, [ltr ? 'left' : 'right']: 0, width: 16, background: `linear-gradient(${ltr ? 90 : 270}deg, rgba(0,0,0,.35), rgba(255,255,255,.12), rgba(0,0,0,0))`, borderRadius: ltr ? '6px 0 0 6px' : '0 6px 6px 0'}} />
       </div>
     </div>
   );
@@ -118,7 +120,7 @@ const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '220px 80px 140px' : '150px 70px 70px', display: 'flex', flexDirection: tall ? 'column' : 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: tall ? 70 : 56}}>
       <div style={{position: 'relative'}}>
-        <Cover3D src={cov(s.cover)} w={tall ? 560 : 470} accent={a} />
+        <Cover3D src={cov(s.cover)} w={tall ? 560 : 470} accent={a} ltr={s.ltr} />
         {s.badge ? <div style={{position: 'absolute', top: -20, right: -26, ...B, fontWeight: 600, fontSize: 28, background: a, color: C.ink, padding: '10px 26px', borderRadius: 999, transform: `scale(${b}) rotate(6deg)`}}>{s.badge}</div> : null}
       </div>
       <div style={{flex: tall ? undefined : 1, textAlign: tall ? 'center' : 'right', color: '#fff'}}>

@@ -11,8 +11,8 @@ const darkCss = (W, H) => `
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,16,.35) 0%,rgba(10,10,16,.15) 35%,rgba(10,10,16,.85) 72%,rgba(10,10,16,.96) 100%)}
 .top{position:absolute;top:56px;left:64px;right:64px;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .pill{font:500 26px Readex;padding:10px 24px;border:1.5px solid rgba(255,255,255,.55);border-radius:100px;letter-spacing:.5px;backdrop-filter:blur(8px);background:rgba(255,255,255,.08)}
-.cover{position:absolute;left:50%;transform:translateX(-50%) perspective(1600px) rotateY(-8deg);border-radius:6px 14px 14px 6px;box-shadow:0 50px 90px rgba(0,0,0,.65),0 12px 24px rgba(0,0,0,.45),inset 4px 0 6px rgba(255,255,255,.25)}
-.spine{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,rgba(255,255,255,.0) 0%,rgba(255,255,255,0) 92%,rgba(0,0,0,.25) 96%,rgba(255,255,255,.18) 98%,rgba(0,0,0,.2) 100%)}
+.cover{position:absolute;left:50%;transform:translateX(-50%) perspective(1600px) rotateY(8deg);border-radius:14px 6px 6px 14px;box-shadow:0 50px 90px rgba(0,0,0,.65),0 12px 24px rgba(0,0,0,.45),inset -4px 0 6px rgba(255,255,255,.25)}
+.spine{position:absolute;inset:0;border-radius:14px 6px 6px 14px;background:linear-gradient(270deg,rgba(255,255,255,.0) 0%,rgba(255,255,255,0) 92%,rgba(0,0,0,.25) 96%,rgba(255,255,255,.18) 98%,rgba(0,0,0,.2) 100%)}
 .info{position:absolute;left:72px;right:72px;color:#fff;text-align:center}
 .kick{font:500 26px Readex;color:${C.gold};letter-spacing:2px;margin-bottom:10px}
 .title{font:700 84px Messiri;line-height:1.15;text-shadow:0 4px 30px rgba(0,0,0,.5)}
@@ -30,7 +30,7 @@ export function book({ slug, title, kicker, hook, badge = 'جديد', story = fa
   return { w: W, h: H, html: page(W, H, darkCss(W, H), `
 <div class="bg" style="background-image:url('${cov(slug)}')"></div><div class="shade"></div>${grain}
 <div class="top" style="${story ? 'top:150px' : ''}">${logoW(story ? 190 : 170)}<span class="pill">${badge}</span></div>
-<div class="cover" style="top:${ctop}px;width:${cw}px"><img src="${cov(slug)}" style="width:100%;display:block;border-radius:6px 14px 14px 6px"><div class="spine"></div></div>
+<div class="cover" style="top:${ctop}px;width:${cw}px"><img src="${cov(slug)}" style="width:100%;display:block;border-radius:14px 6px 6px 14px"><div class="spine"></div></div>
 <div class="info" style="top:${itop}px">
   <div class="kick">${kicker}</div>
   <div class="title" style="${title.length > 14 ? 'font-size:68px' : ''}">${title}</div>

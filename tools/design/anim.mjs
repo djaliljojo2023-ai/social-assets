@@ -6,7 +6,7 @@ const ANIM_CSS = `
 @keyframes rin{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
 @keyframes rfade{from{opacity:0}to{opacity:1}}
 @keyframes rzoom{from{transform:scale(1.0)}to{transform:scale(1.12)}}
-@keyframes rcover{from{opacity:0;transform:translateX(-50%) translateY(80px) scale(.9) perspective(1600px) rotateY(-25deg)}to{opacity:1;transform:translateX(-50%) perspective(1600px) rotateY(-8deg)}}
+@keyframes rcover{from{opacity:0;transform:translateX(-50%) translateY(80px) scale(.9) perspective(1600px) rotateY(25deg)}to{opacity:1;transform:translateX(-50%) perspective(1600px) rotateY(8deg)}}
 @keyframes rfloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
 @keyframes rpop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
 `;
