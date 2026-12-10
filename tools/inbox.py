@@ -63,8 +63,8 @@ def fetch_brand(key, pg, done):
     items = []
     since = NOW - timedelta(days=DAYS)
     # Facebook comments
-    for post in walk(f'{pid}/posts', {'fields': 'id,message,created_time', 'limit': 25}, t, 25):
-        if ts(post['created_time']) < since - timedelta(days=21):
+    for post in walk(f'{pid}/posts', {'fields': 'id,message,created_time', 'limit': 50}, t, 150):
+        if ts(post['created_time']) < since - timedelta(days=60):
             break
         for c in walk(f"{post['id']}/comments", {'fields': 'id,message,from,created_time,comments.limit(50){from,message}', 'filter': 'toplevel', 'limit': 100}, t):
             if c.get('from', {}).get('id') == pid or h(c['id']) in done or ts(c['created_time']) < since:
@@ -76,8 +76,8 @@ def fetch_brand(key, pg, done):
     # Instagram comments
     if ig:
         me = meta.call(ig, {'fields': 'username'}, token=t).get('username')
-        for m in walk(f'{ig}/media', {'fields': 'id,caption,timestamp,permalink', 'limit': 25}, t, 25):
-            if ts(m['timestamp']) < since - timedelta(days=21):
+        for m in walk(f'{ig}/media', {'fields': 'id,caption,timestamp,permalink', 'limit': 50}, t, 150):
+            if ts(m['timestamp']) < since - timedelta(days=60):
                 break
             for c in walk(f"{m['id']}/comments", {'fields': 'id,text,username,timestamp,replies{username}', 'limit': 50}, t):
                 if c.get('username') == me or h(c['id']) in done or ts(c['timestamp']) < since:
