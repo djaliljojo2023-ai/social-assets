@@ -9,7 +9,7 @@ const C = {ink: '#0f1016', ink2: '#1b1d27', gold: '#d8b36a', paper: '#f7f2ea', w
 
 export type Scene =
   | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string}
-  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean}
+  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean}
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
   | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
@@ -33,7 +33,7 @@ const FONTS = [
 ].join('\n');
 const H = {fontFamily: 'Messiri, Readex, sans-serif', fontWeight: 700} as const;
 const B = {fontFamily: 'Readex, sans-serif'} as const;
-const cov = (s?: string) => staticFile(`covers/${s}.png`);
+const cov = (s?: string) => staticFile(`covers/${s && s.includes('.') ? s : s + '.png'}`);
 const Ltr: React.FC<{children: React.ReactNode}> = ({children}) => <span dir="ltr" style={{unicodeBidi: 'isolate'}}>{children}</span>;
 
 const useIn = (delay = 0) => {
@@ -92,6 +92,14 @@ const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string;
   );
 };
 
+// Real product photo (shop mockup, already shows the book): framed card, no synthetic spine.
+const Photo: React.FC<{src: string; w: number; accent: string; delay?: number}> = ({src, w, accent, delay = 6}) => {
+  const f = useCurrentFrame(); const p = useIn(delay);
+  return <Img src={src} style={{width: w, height: w, objectFit: 'cover', display: 'block', borderRadius: 36, opacity: p,
+    transform: `translateY(${(1 - p) * 120 + Math.sin(f / 18) * 6}px) scale(${0.88 + 0.12 * p}) rotate(${(1 - p) * -4}deg)`,
+    boxShadow: `0 60px 100px -25px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.12), 0 0 120px -30px ${accent}`}} />;
+};
+
 const Bg: React.FC<{accent: string; cover?: string; light?: boolean}> = ({accent, cover, light}) => {
   const f = useCurrentFrame();
   if (light) return <AbsoluteFill style={{background: `radial-gradient(120% 80% at 80% 10%, #fff 0%, ${C.paper} 60%, #efe6d6 100%)`}} />;
@@ -120,7 +128,7 @@ const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '220px 80px 140px' : '150px 70px 70px', display: 'flex', flexDirection: tall ? 'column' : 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: tall ? 70 : 56}}>
       <div style={{position: 'relative'}}>
-        <Cover3D src={cov(s.cover)} w={tall ? 560 : 470} accent={a} ltr={s.ltr} />
+        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 560 : 470} accent={a} ltr={s.ltr} />}
         {s.badge ? <div style={{position: 'absolute', top: -20, right: -26, ...B, fontWeight: 600, fontSize: 28, background: a, color: C.ink, padding: '10px 26px', borderRadius: 999, transform: `scale(${b}) rotate(6deg)`}}>{s.badge}</div> : null}
       </div>
       <div style={{flex: tall ? undefined : 1, textAlign: tall ? 'center' : 'right', color: '#fff'}}>
@@ -162,18 +170,18 @@ const StepsS: React.FC<{s: Extract<Scene, {type: 'steps'}>}> = ({s}) => {
 
 const GridS: React.FC<{s: Extract<Scene, {type: 'grid'}>}> = ({s}) => {
   const a = s.accent ?? C.gold; const {height, fps} = useVideoConfig(); const tall = height > 1500; const f = useCurrentFrame();
-  const n = s.covers.length; const w = tall ? 330 : 270;
+  const n = s.covers.length; const sq = s.covers[0].includes('.'); const w = sq ? (tall ? 400 : 330) : (tall ? 330 : 270); const ht = sq ? w : w * 1.5;
   return (<AbsoluteFill><Bg accent={a} cover={s.covers[0]} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '230px 80px 120px' : '150px 70px 50px', alignItems: 'center', textAlign: 'center'}}>
       <Kicker text={s.kicker} accent={a} />
       <div style={{height: 20}} />
       <Words text={s.title} size={tall ? 86 : 68} />
       {s.sub ? <div style={{...B, fontSize: tall ? 38 : 32, color: '#e9e4da', marginTop: 14, opacity: useIn(24)}}>{s.sub}</div> : null}
-      <div style={{position: 'relative', height: w * 1.5 + 60, width: '100%', marginTop: tall ? 90 : 36}}>
+      <div style={{position: 'relative', height: ht + 60 + (sq ? 60 : 0), width: '100%', marginTop: tall ? 90 : 36}}>
         {s.covers.map((c, i) => {
           const p = spring({frame: f - 16 - i * 4, fps, config: {damping: 14}});
           const off = i - (n - 1) / 2; const rot = off * 9 * p; const x = off * (w * 0.58) * p;
-          return <Img key={i} src={cov(c)} style={{position: 'absolute', left: '50%', top: Math.abs(off) * 26, width: w, marginLeft: -w / 2, transform: `translateX(${x}px) rotate(${rot}deg) translateY(${(1 - p) * 200}px)`, zIndex: 10 - Math.abs(Math.round(off * 2)), borderRadius: 10, boxShadow: '0 40px 70px -20px rgba(0,0,0,.7)', opacity: p}} />;
+          return <Img key={i} src={cov(c)} style={{position: 'absolute', left: '50%', top: Math.abs(off) * 26, width: w, height: sq ? w : undefined, objectFit: 'cover', marginLeft: -w / 2, transform: `translateX(${x}px) rotate(${rot}deg) translateY(${(1 - p) * 200}px)`, zIndex: 10 - Math.abs(Math.round(off * 2)), borderRadius: sq ? 26 : 10, boxShadow: '0 40px 70px -20px rgba(0,0,0,.7)', opacity: p}} />;
         })}
       </div>
     </AbsoluteFill></AbsoluteFill>);
