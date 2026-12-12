@@ -13,6 +13,7 @@ export type Scene =
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
   | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
+  | {type: 'shelf'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; ltr?: boolean[]; accent?: string; foot?: string}
   | {type: 'cta'; dur?: number; line1?: string; line2?: string; cover?: string; accent?: string; shop?: boolean};
 
 export type ModernProps = {scenes: Scene[]; music?: string; progress?: boolean; page?: string};
@@ -77,16 +78,22 @@ const Words: React.FC<{text: string; size: number; delay?: number; color?: strin
 };
 
 // Spine side follows the book's language: Arabic books bind on the RIGHT, French/English on the LEFT.
-const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean}> = ({src, w, delay = 6, accent, ltr = false}) => {
-  const f = useCurrentFrame(); const p = useIn(delay); const k = ltr ? 1 : -1;
-  const ry = k * (interpolate(p, [0, 1], [-38, -12]) + Math.sin(f / 22) * 3);
-  const rad = ltr ? '6px 14px 14px 6px' : '14px 6px 6px 14px';
+// Single book, same look as the approved shelf: eye level at the base, key light upper-left,
+// soft wall shadow to the right, thin contact shadow, standing on a short walnut plank.
+const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean}> = ({src, w, delay = 6, ltr = false}) => {
+  const p = useIn(delay); const h = Math.round(w * 1.48); const T = 30;
+  const turn = interpolate(p, [0, 1], [40, 18]);
   return (
-    <div style={{perspective: 1800, width: w}}>
-      <div style={{position: 'relative', transform: `rotateY(${ry}deg) rotateX(4deg) translateY(${(1 - p) * 120 + Math.sin(f / 18) * 6}px) scale(${0.85 + 0.15 * p})`, opacity: p, transformStyle: 'preserve-3d'}}>
-        <Img src={src} style={{width: w, display: 'block', borderRadius: rad, boxShadow: `0 60px 90px -20px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08), ${k * -30}px 40px 120px -40px ${accent}`}} />
-        <div style={{position: 'absolute', inset: 0, borderRadius: rad, background: `linear-gradient(${ltr ? 100 : 260}deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,0) 18%, rgba(0,0,0,0) 80%, rgba(0,0,0,.25) 100%)`}} />
-        <div style={{position: 'absolute', top: 0, bottom: 0, [ltr ? 'left' : 'right']: 0, width: 16, background: `linear-gradient(${ltr ? 90 : 270}deg, rgba(0,0,0,.35), rgba(255,255,255,.12), rgba(0,0,0,0))`, borderRadius: ltr ? '6px 0 0 6px' : '0 6px 6px 0'}} />
+    <div style={{position: 'relative', width: w, height: h + T, opacity: Math.min(1, p * 1.4)}}>
+      <div style={{position: 'absolute', left: '-9%', right: '-9%', bottom: 0, height: T, borderRadius: 2,
+        background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)', boxShadow: '0 34px 40px -16px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
+      <div style={{position: 'absolute', left: '-9%', right: '-9%', bottom: T - 1, height: 1, background: 'rgba(255,230,200,.35)'}} />
+      <div style={{position: 'absolute', left: 0, bottom: T, width: w, height: h, transform: `translateY(${(1 - p) * -120}px)`}}>
+        <div style={{position: 'absolute', left: '13%', width: '100%', bottom: 0, height: '94%', background: 'rgba(0,0,0,.55)', filter: 'blur(22px)', borderRadius: 8}} />
+        <div style={{position: 'relative', width: w, height: h, perspective: 1900, perspectiveOrigin: '50% 100%'}}>
+          <Book3D src={src} w={w} h={h} ltr={ltr} turn={turn} />
+        </div>
+        <div style={{position: 'absolute', left: '-3%', right: '-6%', bottom: -3, height: 10, background: 'radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,0))', filter: 'blur(2px)'}} />
       </div>
     </div>
   );
@@ -122,13 +129,98 @@ const HookS: React.FC<{s: Extract<Scene, {type: 'hook'}>}> = ({s}) => {
     </AbsoluteFill></AbsoluteFill>);
 };
 
+
+// Real 3D book built from a FLAT front cover: front face + spine face (+ page block) in CSS 3D.
+// Arabic books bind on the RIGHT, so the book turns to show its right side; French/English show the left.
+export const Book3D: React.FC<{src: string; w: number; h: number; ltr?: boolean; turn?: number; depth?: number; gloss?: boolean}> = ({src, w, h, ltr = false, turn = 26, depth, gloss = true}) => {
+  const d = depth ?? Math.round(w * 0.065); const side = ltr ? 'left' : 'right';
+  const ry = ltr ? turn : -turn;
+  return (
+    <div style={{width: w, height: h, position: 'relative', transformStyle: 'preserve-3d', transform: `rotateY(${ry}deg)`}}>
+      {/* spine: continues the cover image round the binding edge */}
+      <div style={{position: 'absolute', top: 0, [side]: 0, width: d, height: h, transformOrigin: `${side} center`, transform: `rotateY(${ltr ? 90 : -90}deg)`,
+        backgroundImage: `url(${src})`, backgroundSize: `auto ${h}px`, backgroundPosition: `${side} center`, filter: 'brightness(.72) saturate(1.1)'}}>
+        <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${ltr ? 270 : 90}deg, rgba(0,0,0,.45), rgba(255,255,255,.10) 45%, rgba(0,0,0,.35))`}} />
+      </div>
+      {/* page block on the open edge, seen only at steep angles */}
+      <div style={{position: 'absolute', top: 3, [ltr ? 'right' : 'left']: 0, width: d - 2, height: h - 6, transformOrigin: `${ltr ? 'right' : 'left'} center`, transform: `rotateY(${ltr ? -90 : 90}deg)`,
+        background: 'repeating-linear-gradient(90deg,#f4efe4 0 2px,#ded6c6 2px 3px)'}} />
+      {/* front */}
+      <Img src={src} style={{position: 'absolute', inset: 0, width: w, height: h, objectFit: 'cover', borderRadius: ltr ? '1px 4px 4px 1px' : '4px 1px 1px 4px'}} />
+      {/* hinge crease + light */}
+      <div style={{position: 'absolute', inset: 0, borderRadius: ltr ? '1px 4px 4px 1px' : '4px 1px 1px 4px', background: `linear-gradient(${ltr ? 90 : 270}deg, rgba(0,0,0,.38) 0, rgba(255,255,255,.22) 1.6%, rgba(0,0,0,.12) 3.4%, rgba(0,0,0,0) 6%)`}} />
+      {gloss ? <div style={{position: 'absolute', inset: 0, background: `linear-gradient(135deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,0) 70%, rgba(0,0,0,.18) 100%)`}} /> : null}
+    </div>
+  );
+};
+
+// One or two neat rows of 3D books standing on glass shelves.
+// Eye level sits at the shelf: book bases stay level on the plank. One key light from the upper left:
+// soft cast shadow on the wall to the right of each book, tight contact shadow at the base, plank shadow below.
+const Shelf: React.FC<{covers: string[]; ltr?: boolean[]; width: number; accent: string; startDelay?: number}> = ({covers, ltr = [], width, accent, startDelay = 14}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const plank = useIn(startDelay - 8);
+  const n = covers.length; const one = n <= 3; const cut = Math.ceil(n / 2);
+  const rows = one ? [covers.map((_, i) => i)] : [[...Array(cut).keys()], [...Array(n - cut).keys()].map(i => i + cut)];
+  const perRow = Math.max(...rows.map(r => r.length));
+  const gap = 40; const bw = Math.min(n <= 2 ? 300 : n === 3 ? 245 : 205, (width - 60 - gap * (perRow - 1)) / perRow); const bh = Math.round(bw * 1.48);
+  const dir = ltr.length && ltr.every(Boolean) ? 'ltr' : 'rtl'; const T = 26; // plank thickness
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', gap: one ? 0 : 70, alignItems: 'center'}}>
+      {rows.map((r, ri) => (
+        <div key={ri} style={{position: 'relative', width: Math.min(width, perRow * (bw + gap) + 140), paddingBottom: T}}>
+          <div style={{position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap, direction: dir}}>
+            {r.map(i => {
+              const p = spring({frame: f - startDelay - i * 4, fps, config: {damping: 16, mass: .9}});
+              const o = Math.min(1, p * 1.5);
+              return (
+                <div key={i} style={{position: 'relative', width: bw, height: bh, transform: `translateY(${(1 - p) * -110}px)`, opacity: o}}>
+                  {/* cast shadow on the wall (light from upper left) */}
+                  <div style={{position: 'absolute', left: '14%', width: '100%', bottom: 0, height: '94%', background: 'rgba(0,0,0,.55)', filter: 'blur(16px)', borderRadius: 6, opacity: p}} />
+                  <div style={{position: 'relative', width: bw, height: bh, perspective: 1600, perspectiveOrigin: '50% 100%'}}>
+                    <div style={{transformStyle: 'preserve-3d', transformOrigin: '50% 100%'}}>
+                      <Book3D src={cov(covers[i])} w={bw} h={bh} ltr={ltr[i]} turn={16} />
+                    </div>
+                  </div>
+                  {/* contact shadow: thin, dark, hugging the base */}
+                  <div style={{position: 'absolute', left: '-3%', right: '-6%', bottom: -3, height: 8, background: 'radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,0))', filter: 'blur(1.5px)', opacity: p}} />
+                </div>
+              );
+            })}
+          </div>
+          {/* plank front edge, seen at eye level */}
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: T, opacity: plank, borderRadius: 2,
+            background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)',
+            boxShadow: '0 30px 34px -14px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: T - 1, height: 1, background: 'rgba(255,230,200,.35)', opacity: plank}} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const ShelfS: React.FC<{s: Extract<Scene, {type: 'shelf'}>}> = ({s}) => {
+  const a = s.accent ?? C.gold; const {height, width} = useVideoConfig(); const tall = height > 1500; const foot = useIn(30);
+  return (<AbsoluteFill><Bg accent={a} cover={s.covers[0]} /><Brand />
+    <AbsoluteFill style={{direction: 'rtl', padding: tall ? '250px 70px 120px' : '160px 60px 60px', alignItems: 'center', textAlign: 'center'}}>
+      <Kicker text={s.kicker} accent={a} />
+      <div style={{height: 18}} />
+      <Words text={s.title} size={tall ? 86 : 70} />
+      {s.sub ? <div style={{...B, fontSize: tall ? 38 : 32, color: '#e9e4da', marginTop: 10, opacity: useIn(24)}}>{s.sub}</div> : null}
+      <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <Shelf covers={s.covers} ltr={s.ltr} width={width - 160} accent={a} />
+      </div>
+      {s.foot !== '' ? <div style={{...B, fontSize: tall ? 32 : 27, color: '#fff', opacity: .85 * foot, padding: '12px 34px', borderRadius: 999, border: '1px solid rgba(255,255,255,.28)'}}>
+        {s.foot ?? 'متوفرة الآن على'} <Ltr>{SITE}/shop</Ltr></div> : null}
+    </AbsoluteFill></AbsoluteFill>);
+};
+
 const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const tall = height > 1500;
   const t = useIn(16), h = useIn(26), b = useIn(30);
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '220px 80px 140px' : '150px 70px 70px', display: 'flex', flexDirection: tall ? 'column' : 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: tall ? 70 : 56}}>
       <div style={{position: 'relative'}}>
-        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 560 : 470} accent={a} ltr={s.ltr} />}
+        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 560 : 420} accent={a} ltr={s.ltr} />}
         {s.badge ? <div style={{position: 'absolute', top: -20, right: -26, ...B, fontWeight: 600, fontSize: 28, background: a, color: C.ink, padding: '10px 26px', borderRadius: 999, transform: `scale(${b}) rotate(6deg)`}}>{s.badge}</div> : null}
       </div>
       <div style={{flex: tall ? undefined : 1, textAlign: tall ? 'center' : 'right', color: '#fff'}}>
@@ -206,7 +298,7 @@ const CtaS: React.FC<{s: Extract<Scene, {type: 'cta'}>}> = ({s}) => {
 
 const One: React.FC<{s: Scene}> = ({s}) =>
   s.type === 'hook' ? <HookS s={s} /> : s.type === 'book' ? <BookS s={s} /> : s.type === 'quote' ? <QuoteS s={s} /> :
-  s.type === 'steps' ? <StepsS s={s} /> : s.type === 'grid' ? <GridS s={s} /> : <CtaS s={s} />;
+  s.type === 'steps' ? <StepsS s={s} /> : s.type === 'grid' ? <GridS s={s} /> : s.type === 'shelf' ? <ShelfS s={s} /> : <CtaS s={s} />;
 
 const Fade: React.FC<{len: number; first: boolean; last: boolean; children: React.ReactNode}> = ({len, first, last, children}) => {
   const f = useCurrentFrame();

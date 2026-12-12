@@ -9,7 +9,7 @@ NOV2 = [('n29.jpg', 'بنت القصبة', 'رواية', 'حمزة عبد الر
         ('n15.jpg', 'الأوتاد: حلم الشمال', 'رواية', 'أمين بايو'), ('n14.jpg', 'إيلانثا: لم نخلق لنحب', 'رواية', 'سلسبيل مزياني')]
 KHW = [('n50.jpg', 'همهمات أمام مرآة عابسة', 'خواطر', 'هاجر هوارية وسواس'), ('n34.jpg', 'ذاكرة تشبهني', 'خواطر', 'آية العياشي'),
        ('n28.jpg', 'بعض منك بين السطور', 'خواطر', 'ملك غفران شلاهبية'), ('n11.jpg', 'أنثى استثنائية', 'خواطر', 'إكرام زواقة'),
-       ('nb42.jpg', 'كما خلقنا لنكون', 'نصوص', 'إكرام جغلال'), ('n26.jpg', 'الندبة', 'نصوص', 'حدة وجدان درويش')]
+       ('nb42.jpg', 'كما خلقنا لنكون', 'نصوص', 'إكرام جغلال'), ('n26.jpg', 'الندبة', 'نصوص', 'وجدان')]
 FOR = [('n01.jpg', "Ce qu'il reste de nous", 'رواية بالفرنسية', 'إكرام زيباني'), ('nb02.jpg', 'Deuil Ineffable', 'رواية بالفرنسية', 'أمال عقون'),
        ('nc39.jpg', 'Revived out of ash', 'رواية بالإنجليزية', 'Razika Bennila'), ('nb05.jpg', 'Résumé de français', 'ملخّص للبكالوريا', 'أمال عقون')]
 MIX = [('n22.jpg', 'الفردانية في فكر جيل ليبوفتسكي', 'كتاب أكاديمي', 'عائشة مذكور'), ('n12.jpg', 'إدارة الأعمال للمبتدئين', 'تنمية بشرية', 'زاهية أنس'),
@@ -66,6 +66,16 @@ ITEMS = {
     dict(type='steps', kicker='سهل وسريع', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD, dur=4.4),
     dict(CTA, accent=GOLD, line1='متجرنا الجديد', line2='التوصيل لكل الولايات')]),
 }
+# 2026-12-12 owner: no more photo cards. Flat FRONT covers (tools/design/w3/fronts.py -> covers/f*.jpg)
+# become real 3D books; multi-book layouts are neat shelves. Spine RIGHT for Arabic, LEFT for Latin books.
+LTR = {'n01.jpg', 'nb02.jpg', 'nc39.jpg', 'nb05.jpg'}
+F = lambda c: 'f' + c[1:] if c and c.startswith('n') and c.endswith('.jpg') else c
+for v in ITEMS.values():
+    for s in ([v['scene']] if 'scene' in v else v['scenes']):
+        if s.get('type') == 'book': s['photo'] = False; s['ltr'] = s['cover'] in LTR
+        if s.get('type') == 'grid': s['type'] = 'shelf'; s['ltr'] = [c in LTR for c in s['covers']]
+        if 'cover' in s: s['cover'] = F(s['cover'])
+        if 'covers' in s: s['covers'] = [F(c) for c in s['covers']]
 for v in ITEMS.values():
     for s in ([v['scene']] if 'scene' in v else v['scenes']):
         for k in [k for k, x in s.items() if x is None]: del s[k]
