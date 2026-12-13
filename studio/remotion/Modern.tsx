@@ -8,12 +8,12 @@ export const WA = '0697717050';
 const C = {ink: '#0f1016', ink2: '#1b1d27', gold: '#d8b36a', paper: '#f7f2ea', wine: '#7a1328'};
 
 export type Scene =
-  | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string}
-  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean}
+  | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string; book?: boolean; ratio?: number; ltr?: boolean; foot?: string}
+  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean; ratio?: number}
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
-  | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string}
+  | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string; foot?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
-  | {type: 'shelf'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; ltr?: boolean[]; accent?: string; foot?: string}
+  | {type: 'shelf'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; ltr?: boolean[]; ratios?: number[]; accent?: string; foot?: string}
   | {type: 'cta'; dur?: number; line1?: string; line2?: string; cover?: string; accent?: string; shop?: boolean};
 
 export type ModernProps = {scenes: Scene[]; music?: string; progress?: boolean; page?: string};
@@ -68,7 +68,7 @@ const Kicker: React.FC<{text?: string; accent: string; delay?: number}> = ({text
 const Words: React.FC<{text: string; size: number; delay?: number; color?: string; font?: React.CSSProperties}> = ({text, size, delay = 8, color = '#fff', font = H}) => {
   const f = useCurrentFrame();
   return (
-    <div style={{...font, fontSize: size, lineHeight: 1.35, color, direction: 'rtl'}}>
+    <div style={{...font, fontSize: size, lineHeight: 1.35, color, direction: 'rtl', textWrap: 'balance'} as React.CSSProperties}>
       {text.split(' ').map((w, i) => {
         const o = interpolate(f, [delay + i * 3, delay + i * 3 + 10], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
         return <span key={i} style={{display: 'inline-block', opacity: o, transform: `translateY(${(1 - o) * 26}px)`, filter: `blur(${(1 - o) * 6}px)`, marginLeft: size * 0.22}}>{w}</span>;
@@ -80,8 +80,8 @@ const Words: React.FC<{text: string; size: number; delay?: number; color?: strin
 // Spine side follows the book's language: Arabic books bind on the RIGHT, French/English on the LEFT.
 // Single book, same look as the approved shelf: eye level at the base, key light upper-left,
 // soft wall shadow to the right, thin contact shadow, standing on a short walnut plank.
-const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean}> = ({src, w, delay = 6, ltr = false}) => {
-  const p = useIn(delay); const h = Math.round(w * 1.48); const T = 30;
+const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean; ratio?: number}> = ({src, w, delay = 6, ltr = false, ratio = 1.48}) => {
+  const p = useIn(delay); const h = Math.round(w * ratio); const T = 30;
   const turn = interpolate(p, [0, 1], [40, 18]);
   return (
     <div style={{position: 'relative', width: w, height: h + T, opacity: Math.min(1, p * 1.4)}}>
@@ -119,13 +119,16 @@ const Bg: React.FC<{accent: string; cover?: string; light?: boolean}> = ({accent
 };
 
 const HookS: React.FC<{s: Extract<Scene, {type: 'hook'}>}> = ({s}) => {
-  const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const line = useIn(18);
+  const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const tall = height > 1500; const line = useIn(18); const ft = useIn(34);
+  const book = s.book && s.cover;
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
-    <AbsoluteFill style={{justifyContent: 'center', padding: '0 90px', direction: 'rtl', textAlign: 'right'}}>
+    <AbsoluteFill style={{justifyContent: 'center', padding: book ? (tall ? '230px 90px 150px' : '160px 80px 70px') : '0 90px', direction: 'rtl', textAlign: book ? 'center' : 'right', alignItems: book ? 'center' : undefined}}>
+      {book ? <div style={{marginBottom: tall ? 70 : 40}}><Cover3D src={cov(s.cover)} w={tall ? 440 : 300} accent={a} ltr={s.ltr} ratio={s.ratio} /></div> : null}
       <div><Kicker text={s.kicker} accent={a} /></div>
-      <div style={{height: 36}} />
-      <Words text={s.text} size={height > 1500 ? 104 : 86} />
-      <div style={{marginTop: 46, height: 6, width: 220 * line, background: a, borderRadius: 3}} />
+      <div style={{height: book ? 24 : 36}} />
+      <div style={{textWrap: 'balance'} as React.CSSProperties}><Words text={s.text} size={book ? (tall ? 84 : 66) : (tall ? 104 : 86)} /></div>
+      {book ? null : <div style={{marginTop: 46, height: 6, width: 220 * line, background: a, borderRadius: 3}} />}
+      {s.foot ? <div style={{marginTop: tall ? 50 : 30, ...B, fontSize: tall ? 32 : 28, color: '#fff', opacity: .9 * ft, padding: '14px 34px', borderRadius: 999, border: '1px solid rgba(255,255,255,.3)'}}>{s.foot} <Ltr>{WA}</Ltr></div> : null}
     </AbsoluteFill></AbsoluteFill>);
 };
 
@@ -157,7 +160,7 @@ export const Book3D: React.FC<{src: string; w: number; h: number; ltr?: boolean;
 // One or two neat rows of 3D books standing on glass shelves.
 // Eye level sits at the shelf: book bases stay level on the plank. One key light from the upper left:
 // soft cast shadow on the wall to the right of each book, tight contact shadow at the base, plank shadow below.
-const Shelf: React.FC<{covers: string[]; ltr?: boolean[]; width: number; accent: string; startDelay?: number}> = ({covers, ltr = [], width, accent, startDelay = 14}) => {
+const Shelf: React.FC<{covers: string[]; ltr?: boolean[]; ratios?: number[]; width: number; accent: string; startDelay?: number}> = ({covers, ltr = [], ratios = [], width, accent, startDelay = 14}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const plank = useIn(startDelay - 8);
   const n = covers.length; const one = n <= 3; const cut = Math.ceil(n / 2);
   const rows = one ? [covers.map((_, i) => i)] : [[...Array(cut).keys()], [...Array(n - cut).keys()].map(i => i + cut)];
@@ -171,7 +174,7 @@ const Shelf: React.FC<{covers: string[]; ltr?: boolean[]; width: number; accent:
           <div style={{position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap, direction: dir}}>
             {r.map(i => {
               const p = spring({frame: f - startDelay - i * 4, fps, config: {damping: 16, mass: .9}});
-              const o = Math.min(1, p * 1.5);
+              const o = Math.min(1, p * 1.5); const bh = Math.round(bw * (ratios[i] ?? 1.48));
               return (
                 <div key={i} style={{position: 'relative', width: bw, height: bh, transform: `translateY(${(1 - p) * -110}px)`, opacity: o}}>
                   {/* cast shadow on the wall (light from upper left) */}
@@ -207,7 +210,7 @@ const ShelfS: React.FC<{s: Extract<Scene, {type: 'shelf'}>}> = ({s}) => {
       <Words text={s.title} size={tall ? 86 : 70} />
       {s.sub ? <div style={{...B, fontSize: tall ? 38 : 32, color: '#e9e4da', marginTop: 10, opacity: useIn(24)}}>{s.sub}</div> : null}
       <div style={{flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <Shelf covers={s.covers} ltr={s.ltr} width={width - 160} accent={a} />
+        <Shelf covers={s.covers} ltr={s.ltr} ratios={s.ratios} width={width - 160} accent={a} />
       </div>
       {s.foot !== '' ? <div style={{...B, fontSize: tall ? 32 : 27, color: '#fff', opacity: .85 * foot, padding: '12px 34px', borderRadius: 999, border: '1px solid rgba(255,255,255,.28)'}}>
         {s.foot ?? 'متوفرة الآن على'} <Ltr>{SITE}/shop</Ltr></div> : null}
@@ -216,18 +219,22 @@ const ShelfS: React.FC<{s: Extract<Scene, {type: 'shelf'}>}> = ({s}) => {
 
 const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const tall = height > 1500;
-  const t = useIn(16), h = useIn(26), b = useIn(30);
+  const t = useIn(16), h = useIn(26), b = useIn(14);
+  // Centred stack (book, then labels, title, author). The "new" badge sits beside the kicker,
+  // never on the cover, so it cannot hide the cover's own title or author name.
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
-    <AbsoluteFill style={{direction: 'rtl', padding: tall ? '220px 80px 140px' : '150px 70px 70px', display: 'flex', flexDirection: tall ? 'column' : 'row-reverse', alignItems: 'center', justifyContent: 'center', gap: tall ? 70 : 56}}>
+    <AbsoluteFill style={{direction: 'rtl', padding: tall ? '230px 80px 150px' : '160px 80px 70px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: tall ? 64 : 44}}>
       <div style={{position: 'relative'}}>
-        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 560 : 420} accent={a} ltr={s.ltr} />}
-        {s.badge ? <div style={{position: 'absolute', top: -20, right: -26, ...B, fontWeight: 600, fontSize: 28, background: a, color: C.ink, padding: '10px 26px', borderRadius: 999, transform: `scale(${b}) rotate(6deg)`}}>{s.badge}</div> : null}
+        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 540 : 360} accent={a} ltr={s.ltr} ratio={s.ratio} />}
       </div>
-      <div style={{flex: tall ? undefined : 1, textAlign: tall ? 'center' : 'right', color: '#fff'}}>
-        <Kicker text={s.kicker} accent={a} delay={12} />
-        <div style={{...H, fontSize: tall ? 92 : 76, lineHeight: 1.2, marginTop: 26, opacity: t, transform: `translateY(${(1 - t) * 40}px)`}}>{s.title}</div>
-        {s.author ? <div style={{...B, fontSize: tall ? 38 : 32, opacity: .8 * t, marginTop: 12}}>{s.author}</div> : null}
-        {s.hook ? <div style={{...B, fontSize: tall ? 40 : 32, lineHeight: 1.6, marginTop: 30, opacity: h, color: '#f3eee6', borderRight: tall ? undefined : `5px solid ${a}`, paddingRight: tall ? 0 : 24}}>{s.hook}</div> : null}
+      <div style={{textAlign: 'center', color: '#fff', maxWidth: tall ? 900 : 900}}>
+        <div style={{display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center'}}>
+          <Kicker text={s.kicker} accent={a} delay={12} />
+          {s.badge ? <div style={{...B, fontWeight: 600, fontSize: 28, color: a, border: `2px solid ${a}`, padding: '8px 26px', borderRadius: 999, opacity: b}}>{s.badge}</div> : null}
+        </div>
+        <div style={{...H, fontSize: tall ? 92 : 70, lineHeight: 1.2, marginTop: tall ? 26 : 20, opacity: t, transform: `translateY(${(1 - t) * 40}px)`, textWrap: 'balance'} as React.CSSProperties}>{s.title}</div>
+        {s.author ? <div style={{...B, fontSize: tall ? 38 : 32, opacity: .8 * t, marginTop: 10}}>{s.author}</div> : null}
+        {s.hook ? <div style={{...B, fontSize: tall ? 40 : 32, lineHeight: 1.6, marginTop: tall ? 26 : 16, opacity: h, color: a}}>{s.hook}</div> : null}
       </div>
     </AbsoluteFill></AbsoluteFill>);
 };
@@ -242,21 +249,29 @@ const QuoteS: React.FC<{s: Extract<Scene, {type: 'quote'}>}> = ({s}) => {
     </AbsoluteFill></AbsoluteFill>);
 };
 
+const StepText: React.FC<{text: string}> = ({text}) => {
+  const k = text.indexOf(SITE);
+  if (k < 0) return <>{text}</>;
+  return <>{text.slice(0, k).trim()}<div dir="ltr" style={{fontSize: '.82em', opacity: .85, textAlign: 'right'}}>{text.slice(k)}</div></>;
+};
+
 const StepsS: React.FC<{s: Extract<Scene, {type: 'steps'}>}> = ({s}) => {
   const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const tall = height > 1500; const f = useCurrentFrame(); const {fps} = useVideoConfig();
+  const cols = s.steps.length <= 4 ? 1 : 2; const foot = useIn(40);
   return (<AbsoluteFill><Bg accent={a} /><Brand />
-    <AbsoluteFill style={{direction: 'rtl', padding: tall ? '240px 80px 120px' : '160px 70px 60px', justifyContent: 'center'}}>
+    <AbsoluteFill style={{direction: 'rtl', padding: tall ? '240px 80px 140px' : '170px 70px 70px', justifyContent: 'center'}}>
       <div><Kicker text={s.kicker} accent={a} /></div>
       <div style={{height: 26}} />
-      <Words text={s.title} size={tall ? 84 : 66} />
-      <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: tall ? 26 : 20, marginTop: tall ? 60 : 40}}>
+      <div style={{textWrap: 'balance'} as React.CSSProperties}><Words text={s.title} size={tall ? 84 : 66} /></div>
+      <div style={{display: 'grid', gridTemplateColumns: cols === 1 ? '1fr' : '1fr 1fr', gap: tall ? 26 : 20, marginTop: tall ? 60 : 40}}>
         {s.steps.map((st, i) => {
           const p = spring({frame: f - 20 - i * 5, fps, config: {damping: 15}});
-          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 20, padding: tall ? '30px 28px' : '22px 24px', borderRadius: 28, background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.14)', backdropFilter: 'blur(10px)', opacity: p, transform: `translateY(${(1 - p) * 40}px)`}}>
+          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: tall ? '30px 30px' : (cols === 1 ? '22px 28px' : '22px 24px'), borderRadius: 28, background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.14)', backdropFilter: 'blur(10px)', opacity: p, transform: `translateY(${(1 - p) * 40}px)`}}>
             <div style={{...H, width: tall ? 74 : 60, height: tall ? 74 : 60, flex: 'none', borderRadius: 20, background: a, color: C.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: tall ? 40 : 32}}>{i + 1}</div>
-            <div style={{...B, fontWeight: 600, fontSize: tall ? 36 : 30, color: '#fff', lineHeight: 1.3}}>{st}</div></div>;
+            <div style={{...B, fontWeight: 600, fontSize: tall ? 40 : (cols === 1 ? 34 : 30), color: '#fff', lineHeight: 1.3}}><StepText text={st} /></div></div>;
         })}
       </div>
+      {s.foot ? <div style={{marginTop: tall ? 56 : 40, alignSelf: 'center', ...B, fontSize: tall ? 32 : 28, color: '#fff', opacity: .9 * foot, padding: '14px 34px', borderRadius: 999, border: '1px solid rgba(255,255,255,.3)'}}>{s.foot} <Ltr>{WA}</Ltr></div> : null}
     </AbsoluteFill></AbsoluteFill>);
 };
 

@@ -6,13 +6,13 @@ NOV1 = [('n55.jpg', 'ويجا في المنزل المهجور', 'رواية', '
         ('n35.jpg', 'شعلة', 'رواية', 'منال حضري'), ('n32.jpg', 'حين همس باسمي', 'رواية', 'شيماء مسعودي'), ('n31.jpg', 'تيفاست', 'رواية', 'ملاك عبد الحي')]
 NOV2 = [('n29.jpg', 'بنت القصبة', 'رواية', 'حمزة عبد الرحمان بن عامر'), ('n27.jpg', 'الوجوم', 'رواية', 'هنية سالمكور'),
         ('nc30.jpg', 'العودة', 'رواية', 'خير الدين فليتس'), ('nc02.jpg', 'الداتورة', 'رواية', 'آية بن نوار'),
-        ('n15.jpg', 'الأوتاد: حلم الشمال', 'رواية', 'أمين بايو'), ('n14.jpg', 'إيلانثا: لم نخلق لنحب', 'رواية', 'سلسبيل مزياني')]
+        ('n15.jpg', 'الأوتاد: حلم بالشمال', 'رواية', 'أمين بايو'), ('n14.jpg', 'إيلانثا: لم نخلق لنحب', 'رواية', 'سلسبيل مزياني')]
 KHW = [('n50.jpg', 'همهمات أمام مرآة عابسة', 'خواطر', 'هاجر وسواس'), ('n34.jpg', 'ذاكرة تشبهني', 'خواطر', 'آية العياشي'),
        ('n28.jpg', 'بعض منك بين السطور', 'خواطر', 'ملك غفران شلاهبية'), ('n11.jpg', 'أنثى استثنائية', 'خواطر', 'إكرام زواقة'),
        ('nb42.jpg', 'كما خلقنا لنكون', 'نصوص', 'إكرام جغلال'), ('n26.jpg', 'الندبة', 'نصوص', 'وجدان')]
 FOR = [('n01.jpg', "Ce qu'il reste de nous", 'رواية بالفرنسية', 'إكرام زيباني'), ('nb02.jpg', 'Deuil Ineffable', 'رواية بالفرنسية', 'أمال عقون'),
        ('nc39.jpg', 'Revived out of ash', 'رواية بالإنجليزية', 'Razika Bennila'), ('nb05.jpg', 'Résumé de français', 'ملخّص للبكالوريا', 'أمال عقون')]
-MIX = [('n22.jpg', 'الفردانية في فكر جيل ليبوفتسكي', 'كتاب أكاديمي', 'عائشة مذكور'), ('n12.jpg', 'إدارة الأعمال للمبتدئين', 'تنمية بشرية', 'زاهية أنس'),
+MIX = [('n22.jpg', 'الفردانية في فلسفة جيل ليبوفتسكي', 'كتاب أكاديمي', 'عائشة مذكور'), ('n12.jpg', 'إدارة الأعمال للمبتدئين', 'تنمية بشرية', 'زاهية أنس'),
        ('n36.jpg', 'صراع الصمت', 'ديوان شعري', 'سامية حمزاوي')]
 STEPS = ['قراءة المخطوطة', 'تدقيق لغوي وإخراج فني', 'تصميم غلاف احترافي', 'ردمك وإيداع قانوني', 'طباعة عالية الجودة', 'توزيع ومتجر إلكتروني']
 SHOP = ['ادخل إلى editionsmarouchka.com/shop', 'اختر كتابك', 'أدخل عنوانك', 'ادفع عند الاستلام']
@@ -46,8 +46,8 @@ ITEMS = {
  'm-1214-reel': dict(kind='reel', music=('mystery', 14), scenes=[dict(type='hook', cover='n29.jpg', accent=WINE, kicker='روايات 2026', text='ست روايات… ست حكايات جديدة', dur=3.2)]
     + [B(b, accent=WINE, dur=2.6) for b in NOV2] + [dict(CTA, cover='n29.jpg', accent=WINE, line2='التوصيل لكل الولايات')]),
  # Tue 15: authors
- 'm-1215-feed': dict(kind='still', comp='MFeed', scene=dict(type='steps', kicker='للمؤلفين', title='كتابك القادم يبدأ برسالة', steps=STEPS, accent=GOLD)),
- 'm-1215-story': dict(kind='still', comp='MStory', scene=dict(type='hook', cover='nb42.jpg', accent=GOLD, kicker='للمؤلفين', text='مخطوطتك تستحق أن تصل إلى القرّاء')),
+ 'm-1215-feed': dict(kind='still', comp='MFeed', scene=dict(type='steps', kicker='للمؤلفين', title='كتابك القادم يبدأ برسالة', steps=STEPS, accent=GOLD, foot='أرسل مخطوطتك على واتساب')),
+ 'm-1215-story': dict(kind='still', comp='MStory', scene=dict(type='hook', cover='nb42.jpg', book=True, accent=GOLD, kicker='للمؤلفين', text='مخطوطتك تستحق أن تصل إلى القرّاء', foot='أرسل مخطوطتك على واتساب')),
  'm-1215-reel': dict(kind='reel', music=('inspire', 15), scenes=[dict(type='hook', cover='nb42.jpg', accent=GOLD, kicker='للمؤلفين', text='من المخطوطة… إلى رفوف القرّاء', dur=3.2),
     dict(type='grid', kicker='أحدث كتب مؤلفينا', title='هذه كانت مخطوطات', covers=['n32.jpg', 'n29.jpg', 'n26.jpg', 'n15.jpg', 'n11.jpg'], accent=GOLD, dur=3.6),
     dict(type='steps', kicker='نرافقك خطوة بخطوة', title='من الفكرة إلى الكتاب', steps=STEPS, accent=GOLD, dur=4.6),
@@ -59,8 +59,8 @@ ITEMS = {
  'm-1216-reel': dict(kind='reel', music=('bright', 16), scenes=[dict(type='hook', cover='n12.jpg', accent=BLUE, kicker='إصدارات متنوعة', text='فكر، أعمال، وشعر… في رفّ واحد', dur=3.2)]
     + [B(b, accent=BLUE, dur=3.2) for b in MIX] + [dict(CTA, cover='n12.jpg', accent=BLUE, line2='التوصيل لكل الولايات')]),
  # Thu 17: new store
- 'm-1217-feed': dict(kind='still', comp='MFeed', scene=dict(type='steps', kicker='متجرنا الجديد', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD)),
- 'm-1217-story': dict(kind='still', comp='MStory', scene=dict(type='steps', kicker='متجرنا الجديد', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD)),
+ 'm-1217-feed': dict(kind='still', comp='MFeed', scene=dict(type='steps', kicker='متجرنا الجديد', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD, foot='أو اطلبه على واتساب')),
+ 'm-1217-story': dict(kind='still', comp='MStory', scene=dict(type='steps', kicker='متجرنا الجديد', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD, foot='أو اطلبه على واتساب')),
  'm-1217-reel': dict(kind='reel', music=('bright', 17), scenes=[dict(type='hook', cover='n55.jpg', accent=GOLD, kicker='متجرنا الجديد', text='كل كتب ماروشكا في مكان واحد', dur=3.2),
     dict(type='grid', kicker='editionsmarouchka.com', title='تصفّح الجديد', covers=['n55.jpg', 'n01.jpg', 'n50.jpg', 'n29.jpg', 'n12.jpg'], accent=GOLD, dur=3.6),
     dict(type='steps', kicker='سهل وسريع', title='اطلب كتابك في 4 خطوات', steps=SHOP, accent=GOLD, dur=4.4),
@@ -76,6 +76,13 @@ for v in ITEMS.values():
         if s.get('type') == 'grid': s['type'] = 'shelf'; s['ltr'] = [c in LTR for c in s['covers']]
         if 'cover' in s: s['cover'] = F(s['cover'])
         if 'covers' in s: s['covers'] = [F(c) for c in s['covers']]
+# 2026-12-13 design review: every book keeps its cover's real proportions (no crop of title/author names).
+from PIL import Image as _I
+_R = lambda c: round(_I.open(f'studio/public/covers/{c}').size[1] / _I.open(f'studio/public/covers/{c}').size[0], 3)
+for v in ITEMS.values():
+    for s in ([v['scene']] if 'scene' in v else v['scenes']):
+        if s.get('cover') and s.get('type') in ('book', 'hook'): s['ratio'] = _R(s['cover']); s.setdefault('ltr', s['cover'][1:] in {c[1:] for c in LTR})
+        if s.get('type') == 'shelf': s['ratios'] = [_R(c) for c in s['covers']]
 for v in ITEMS.values():
     for s in ([v['scene']] if 'scene' in v else v['scenes']):
         for k in [k for k, x in s.items() if x is None]: del s[k]
