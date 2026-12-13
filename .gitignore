@@ -1,1 +1,4 @@
 __pycache__/
+
+# reel music build intermediates
+studio/public/*-reel.m4a*
