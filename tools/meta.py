@@ -71,15 +71,18 @@ def ig_wait(cid, token):
     raise RuntimeError(f'instagram container {cid} not ready')
 
 
-def ig_publish(page, kind, media, caption):
+def ig_publish(page, kind, media, caption, user_tags=None):
     t, ig = page['token'], page['ig']
     if not ig:
         raise RuntimeError('page has no linked Instagram professional account')
     if kind == 'carousel':
         kids = []
-        for m in media:
+        for i, m in enumerate(media):
             p = {'is_carousel_item': 'true'}
             p.update({'media_type': 'VIDEO', 'video_url': m} if m.endswith('.mp4') else {'image_url': m})
+            if i == 0 and user_tags and not m.endswith('.mp4'):
+                p['user_tags'] = json.dumps([{'username': u, 'x': round(0.3 + 0.4 * j / max(1, len(user_tags) - 1), 2), 'y': 0.92}
+                                             for j, u in enumerate(user_tags)])
             kids.append(call(f'{ig}/media', p, token=t, post=True)['id'])
         for k in kids:
             ig_wait(k, t)

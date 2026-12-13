@@ -5,7 +5,8 @@ Runs from .github/workflows/publish.yml (cron + manual). A post is published onl
 not already in queue/published.json. Post fields:
   id, brand (marouchka | brothers-school), at (ISO time with offset), approved,
   kind (image | video | carousel | story | text), media (URL, or list for carousel),
-  caption, networks (default ["facebook", "instagram"]).
+  caption, networks (default ["facebook", "instagram"]), optional fb_caption (Facebook-only text)
+  and ig_user_tags (Instagram usernames tagged on the first carousel image).
 Media must be public URLs (raw.githubusercontent.com of this public repo).
 Env: DRY_RUN=1 prints only. ONLY_ID=<id> publishes that one approved post now (ignores time).
 """
@@ -45,8 +46,11 @@ def main():
                 print('  failed: page not found for brand', it['brand'])
                 continue
             try:
-                fn = meta.fb_publish if net == 'facebook' else meta.ig_publish
-                done[key] = {'id': fn(page, it['kind'], it['media'], it.get('caption', '')),
+                if net == 'facebook':
+                    pid = meta.fb_publish(page, it['kind'], it['media'], it.get('fb_caption', it.get('caption', '')))
+                else:
+                    pid = meta.ig_publish(page, it['kind'], it['media'], it.get('caption', ''), it.get('ig_user_tags'))
+                done[key] = {'id': pid,
                              'at': datetime.now(timezone.utc).isoformat(timespec='seconds')}
                 print('  ok', done[key]['id'])
             except Exception as e:
