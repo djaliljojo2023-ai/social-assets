@@ -112,6 +112,17 @@ def fb_publish(page, kind, media, caption):
         return call(f'{pid}/feed', {'message': caption}, token=t, post=True)['id']
     if kind == 'image':
         return call(f'{pid}/photos', {'url': media, 'message': caption}, token=t, post=True)['id']
+    if kind == 'album':
+        try:
+            aid = call(f'{pid}/albums', {'name': caption.split('\n')[0][:60], 'message': caption}, token=t, post=True)['id']
+        except RuntimeError as e:
+            print('  album create failed, falling back to multi-photo post:', str(e)[:160])
+            aid = None
+        if aid:
+            for m in media:
+                call(f'{aid}/photos', {'url': m}, token=t, post=True)
+            return aid
+        kind = 'carousel'
     if kind == 'carousel':
         ids = [call(f'{pid}/photos', {'url': m, 'published': 'false'}, token=t, post=True)['id'] for m in media]
         p = {'message': caption}
