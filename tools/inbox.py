@@ -147,7 +147,7 @@ def reply():
     reps = json.loads(open_replies(open('inbox/replies.enc', 'rb').read()))
     done = json.load(open(DONE)) if os.path.exists(DONE) else []
     ps = meta.pages()
-    ok = fail = 0
+    ok = fail = liked = 0
     for r in reps:
         pg = ps.get(r['brand'])
         try:
@@ -172,9 +172,17 @@ def reply():
         except Exception as e:
             fail += 1
             print(r['brand'], r['type'], 'failed:', str(e)[:220].replace(r.get('message', '#'), '…'))
+            continue
+        # Like the comment as the page (Facebook only: the Instagram API cannot like comments).
+        if r.get('like') and r['type'] == 'fb_comment':
+            try:
+                meta.call(f"{r['id']}/likes", {}, token=pg['token'], post=True)
+                liked += 1
+            except Exception as e:
+                print(r['brand'], 'like failed:', str(e)[:200])
     json.dump(done[-5000:], open(DONE, 'w'))
     os.remove('inbox/replies.enc')
-    print('sent', ok, 'failed', fail)
+    print('sent', ok, 'failed', fail, 'liked', liked)
 
 
 def subscribe():
