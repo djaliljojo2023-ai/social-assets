@@ -1,0 +1,16 @@
+name: resolve-pages
+on:
+  workflow_dispatch:
+    inputs:
+      urls: {description: 'Facebook page links, space-separated', required: true}
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/resolve_pages.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          URLS: ${{ inputs.urls }}
