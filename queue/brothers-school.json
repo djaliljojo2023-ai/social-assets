@@ -372,7 +372,7 @@
   "id": "b-1213-trip-album",
   "brand": "brothers-school",
   "at": "2026-12-13T14:55:00+01:00",
-  "approved": true,
+  "approved": false,
   "kind": "album",
   "networks": [
    "facebook"
