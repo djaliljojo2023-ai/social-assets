@@ -1,4 +1,4 @@
-"""Delete already-published posts (owner-approved only). Input: DELETE_IDS = comma list of queue ids."""
+"""Delete already-published posts (owner-approved only). Input: DELETE_IDS = comma list of queue ids (id or id:facebook / id:instagram)."""
 import json, os, urllib.parse, urllib.request
 import meta
 
@@ -17,7 +17,8 @@ def delete(obj, token):
 
 
 for qid in ids:
-    for net in ('facebook', 'instagram'):
+    qid, _, only = qid.partition(':')  # "id:facebook" deletes one network only
+    for net in ((only,) if only else ('facebook', 'instagram')):
         rec = pub.get(f'{qid}:{net}')
         if not rec:
             print(qid, net, 'not published'); continue
