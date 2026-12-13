@@ -2,3 +2,8 @@ __pycache__/
 
 # reel music build intermediates
 studio/public/*-reel.m4a*
+tools/design/node_modules/
+tools/design/out/
+tools/design/package-lock.json
+tools/design/w2b/b-12*
+tools/design/w2b/posts.json
