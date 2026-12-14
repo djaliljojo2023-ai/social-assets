@@ -8,8 +8,8 @@ export const WA = '0697717050';
 const C = {ink: '#0f1016', ink2: '#1b1d27', gold: '#d8b36a', paper: '#f7f2ea', wine: '#7a1328'};
 
 export type Scene =
-  | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string; book?: boolean; ratio?: number; ltr?: boolean; foot?: string}
-  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean; ratio?: number}
+  | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string; book?: boolean; ratio?: number; ltr?: boolean; foot?: string; paper?: 'cream' | 'white'}
+  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean; ratio?: number; paper?: 'cream' | 'white'}
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
   | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string; foot?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
@@ -80,20 +80,20 @@ const Words: React.FC<{text: string; size: number; delay?: number; color?: strin
 // Spine side follows the book's language: Arabic books bind on the RIGHT, French/English on the LEFT.
 // Single book, same look as the approved shelf: eye level at the base, key light upper-left,
 // soft wall shadow to the right, thin contact shadow, standing on a short walnut plank.
-const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean; ratio?: number}> = ({src, w, delay = 6, ltr = false, ratio = 1.48}) => {
-  const p = useIn(delay); const h = Math.round(w * ratio); const T = 30;
-  const turn = interpolate(p, [0, 1], [40, 18]);
+// 2026-12-14 owner: the new book mockup (thick page block on the open edge, top edge visible, true cover
+// aspect) standing on the usual walnut shelf. Key light upper-left: soft wall shadow to the right + contact shadow.
+const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string; ltr?: boolean; ratio?: number; paper?: 'cream' | 'white'}> = ({src, w, delay = 6, ltr = false, ratio = 1.538, paper}) => {
+  const p = useIn(delay); const h = Math.round(w * ratio); const T = 30; const TOP = 34;
+  const turn = interpolate(p, [0, 1], [38, 27]);
   return (
-    <div style={{position: 'relative', width: w, height: h + T, opacity: Math.min(1, p * 1.4)}}>
-      <div style={{position: 'absolute', left: '-9%', right: '-9%', bottom: 0, height: T, borderRadius: 2,
+    <div style={{position: 'relative', width: w, height: h + T + TOP, opacity: Math.min(1, p * 1.4)}}>
+      <div style={{position: 'absolute', left: '-14%', right: '-14%', bottom: T, height: TOP, background: 'linear-gradient(180deg, #4a3221 0%, #6b4a31 60%, #8a6545 100%)', clipPath: 'polygon(3% 0, 97% 0, 100% 100%, 0 100%)'}} />
+      <div style={{position: 'absolute', left: '-14%', right: '-14%', bottom: 0, height: T, borderRadius: 2,
         background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)', boxShadow: '0 34px 40px -16px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
-      <div style={{position: 'absolute', left: '-9%', right: '-9%', bottom: T - 1, height: 1, background: 'rgba(255,230,200,.35)'}} />
-      <div style={{position: 'absolute', left: 0, bottom: T, width: w, height: h, transform: `translateY(${(1 - p) * -120}px)`}}>
-        <div style={{position: 'absolute', left: '13%', width: '100%', bottom: 0, height: '94%', background: 'rgba(0,0,0,.55)', filter: 'blur(22px)', borderRadius: 8}} />
-        <div style={{position: 'relative', width: w, height: h, perspective: 1900, perspectiveOrigin: '50% 100%'}}>
-          <Book3D src={src} w={w} h={h} ltr={ltr} turn={turn} />
-        </div>
-        <div style={{position: 'absolute', left: '-3%', right: '-6%', bottom: -3, height: 10, background: 'radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,0))', filter: 'blur(2px)'}} />
+      <div style={{position: 'absolute', left: 0, bottom: T + 22, width: w, height: h, transform: `translateY(${(1 - p) * -120}px)`}}>
+        <div style={{position: 'absolute', left: '14%', width: '100%', bottom: 0, height: '94%', background: 'rgba(0,0,0,.5)', filter: 'blur(24px)', borderRadius: 8}} />
+        <div style={{position: 'absolute', left: '-4%', right: '-2%', bottom: -6, height: 22, transform: `rotate(${ltr ? 6 : -6}deg)`, background: 'radial-gradient(closest-side, rgba(0,0,0,.85), rgba(0,0,0,0))', filter: 'blur(3px)'}} />
+        <MockBook src={src} w={w} ratio={ratio} ltr={ltr} turn={turn} paper={paper} />
       </div>
     </div>
   );
@@ -123,7 +123,7 @@ const HookS: React.FC<{s: Extract<Scene, {type: 'hook'}>}> = ({s}) => {
   const book = s.book && s.cover;
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{justifyContent: 'center', padding: book ? (tall ? '230px 90px 150px' : '160px 80px 70px') : '0 90px', direction: 'rtl', textAlign: book ? 'center' : 'right', alignItems: book ? 'center' : undefined}}>
-      {book ? <div style={{marginBottom: tall ? 70 : 40}}><Cover3D src={cov(s.cover)} w={tall ? 440 : 300} accent={a} ltr={s.ltr} ratio={s.ratio} /></div> : null}
+      {book ? <div style={{marginBottom: tall ? 70 : 40}}><Cover3D src={cov(s.cover)} w={tall ? 440 : 300} accent={a} ltr={s.ltr} ratio={s.ratio} paper={s.paper} /></div> : null}
       <div><Kicker text={s.kicker} accent={a} /></div>
       <div style={{height: book ? 24 : 36}} />
       <div style={{textWrap: 'balance'} as React.CSSProperties}><Words text={s.text} size={book ? (tall ? 84 : 66) : (tall ? 104 : 86)} /></div>
@@ -217,6 +217,37 @@ const ShelfS: React.FC<{s: Extract<Scene, {type: 'shelf'}>}> = ({s}) => {
     </AbsoluteFill></AbsoluteFill>);
 };
 
+// 2026-12-14 owner reference ("late mockup"): one standing book, page block on the open edge
+// (LEFT for Arabic, RIGHT for Latin), camera close and a little above (top edge visible),
+// light grey floor, the cover's own art blurred behind, white publisher logo bottom-left.
+// Key light from the right: cast shadow falls to the left on the floor. The cover image is never altered.
+export const MockBook: React.FC<{src: string; w: number; ratio?: number; ltr?: boolean; turn?: number; paper?: 'cream' | 'white'}> = ({src, w, ratio = 1.538, ltr = false, turn = 26, paper = 'cream'}) => {
+  const h = Math.round(w * ratio); const d = Math.round(w * 0.17); const open = ltr ? 'right' : 'left';
+  const ry = ltr ? -turn : turn;
+  // literary books: cream (yellowish) paper; academic books: white paper (owner 2026-12-14)
+  const pg = paper === 'white' ? ['#fbfbf9', '#dcdcd8', '#f2f2ef'] : ['#f3e6cc', '#dccaa8', '#efe0c2'];
+  const pages = (deg: number) => `repeating-linear-gradient(${deg}deg, ${pg[0]} 0 1.6px, ${pg[1]} 1.6px 2.4px, ${pg[2]} 2.4px 3.6px)`;
+  return (
+    <div style={{position: 'relative', width: w, height: h, perspective: 2300, perspectiveOrigin: `${ltr ? 65 : 35}% -6%`}}>
+      <div style={{position: 'absolute', inset: 0, transformStyle: 'preserve-3d', transform: `rotateY(${ry}deg)`}}>
+        {/* page block on the open edge */}
+        <div style={{position: 'absolute', top: 0, [open]: 0, width: d, height: h, transformOrigin: `${open} center`, transform: `rotateY(${ltr ? -90 : 90}deg)`, background: pages(90)}}>
+          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${ltr ? 270 : 90}deg, rgba(60,40,10,.10), rgba(255,255,255,.10) 55%, rgba(60,40,10,.28))`}} />
+          <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,0) 40%, rgba(40,25,5,.22))'}} />
+        </div>
+        {/* top edge of the pages (seen because the camera is above) */}
+        <div style={{position: 'absolute', top: 0, left: 0, width: w, height: d, transformOrigin: 'center top', transform: 'rotateX(-90deg)', background: pages(0)}}>
+          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${ltr ? 270 : 90}deg, rgba(255,255,255,.18), rgba(0,0,0,0) 60%, rgba(60,40,10,.12))`}} />
+        </div>
+        {/* front cover, untouched; only a soft light falloff and the paper edge */}
+        <Img src={src} style={{position: 'absolute', inset: 0, width: w, height: h, objectFit: 'fill', display: 'block'}} />
+        <div style={{position: 'absolute', inset: 0, background: `linear-gradient(${ltr ? 90 : 270}deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 45%, rgba(0,0,0,.10) 100%)`}} />
+        <div style={{position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.18)'}} />
+      </div>
+    </div>
+  );
+};
+
 const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   const a = s.accent ?? C.gold; const {height} = useVideoConfig(); const tall = height > 1500;
   const t = useIn(16), h = useIn(26), b = useIn(14);
@@ -225,7 +256,7 @@ const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '230px 80px 150px' : '160px 80px 70px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: tall ? 64 : 44}}>
       <div style={{position: 'relative'}}>
-        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 540 : 360} accent={a} ltr={s.ltr} ratio={s.ratio} />}
+        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 540 : 360} accent={a} ltr={s.ltr} ratio={s.ratio} paper={s.paper} />}
       </div>
       <div style={{textAlign: 'center', color: '#fff', maxWidth: tall ? 900 : 900}}>
         <div style={{display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center'}}>
