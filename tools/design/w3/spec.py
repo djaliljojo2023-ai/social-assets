@@ -1,4 +1,3 @@
-import os
 # Marouchka 11-17 Dec 2026: newest 2026 releases (real shop photos from shop/new-covers -> studio/public/covers/n*.jpg)
 def bk(c, title, kicker, hook=None, author=None, badge='جديد 2026', dur=4.2, accent=None):
     return dict(type='book', cover=c, photo=True, accent=accent, title=title, kicker=kicker, hook=hook, author=author, badge=badge, dur=dur)
@@ -87,18 +86,3 @@ for v in ITEMS.values():
 for v in ITEMS.values():
     for s in ([v['scene']] if 'scene' in v else v['scenes']):
         for k in [k for k, x in s.items() if x is None]: del s[k]
-# 2026-12-14 owner: book mockups follow the cover-design reference; keep each cover's true aspect (never stretch).
-from PIL import Image as _I
-def _ratio(c):
-    try:
-        w, h = _I.open(os.path.join(os.path.dirname(__file__), '../../../studio/public/covers', c)).size; return round(h / w, 4)
-    except Exception: return 1.538
-for v in ITEMS.values():
-    for s in ([v['scene']] if 'scene' in v else v['scenes']):
-        if s.get('type') == 'book' or (s.get('type') == 'hook' and s.get('book')):
-            s['cover'] = F(s['cover']) if s.get('type') == 'hook' else s['cover']; s['ratio'] = _ratio(s['cover'])
-# 2026-12-14 owner: literary books keep cream (yellow) pages; academic / non-literary books get WHITE pages.
-WHITE = {'f22.jpg', 'f12.jpg', 'fb05.jpg'}
-for v in ITEMS.values():
-    for s in ([v['scene']] if 'scene' in v else v['scenes']):
-        if s.get('cover') in WHITE and (s.get('type') == 'book' or s.get('book')): s['paper'] = 'white'
