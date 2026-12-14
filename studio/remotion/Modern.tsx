@@ -52,7 +52,7 @@ const Brand: React.FC<{light?: boolean}> = ({light}) => {
   return (
     <div style={{position: 'absolute', top: height > 1500 ? 70 : 48, right: 64, left: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', direction: 'rtl'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
-        <Img src={staticFile('logo-m.png')} style={{width: 74, height: 74, borderRadius: 20, background: '#fff', padding: 8, objectFit: 'contain'}} />
+        <div style={{background: '#fff', borderRadius: 18, padding: '10px 12px', display: 'flex', alignItems: 'center'}}><Img src={staticFile('logo-m.png')} style={{width: 66, height: 'auto', display: 'block'}} /></div>
         <div style={{...H, fontSize: 30, color: light ? C.ink : '#fff', lineHeight: 1.1}}>دار ماروشكا<div style={{...B, fontSize: 19, fontWeight: 400, opacity: .7}}>للطباعة والنشر والتوزيع</div></div>
       </div>
       <div style={{...B, fontSize: 22, fontWeight: 600, color: light ? C.ink : '#fff', opacity: .75}}><Ltr>{SITE}</Ltr></div>
@@ -299,7 +299,8 @@ const CtaS: React.FC<{s: Extract<Scene, {type: 'cta'}>}> = ({s}) => {
   const p = useIn(2), q = useIn(16), r = useIn(26);
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} />
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', direction: 'rtl', textAlign: 'center', padding: 80, color: '#fff'}}>
-      <Img src={staticFile('logo-m.png')} style={{width: tall ? 220 : 170, background: '#fff', borderRadius: 44, padding: 22, transform: `scale(${p})`}} />
+      <div style={{background: '#fff', borderRadius: tall ? 40 : 34, padding: tall ? '30px 38px' : '24px 30px', transform: `scale(${p})`, boxShadow: '0 18px 50px -18px rgba(0,0,0,.6)'}}>
+        <Img src={staticFile('logo-m.png')} style={{width: tall ? 230 : 180, height: 'auto', display: 'block', objectFit: 'contain'}} /></div>
       <div style={{...H, fontSize: tall ? 88 : 70, marginTop: 50, opacity: q, transform: `translateY(${(1 - q) * 30}px)`}}>{s.line1 ?? 'اطلبه الآن من متجرنا'}</div>
       {s.line2 ? <div style={{...B, fontSize: tall ? 40 : 34, marginTop: 14, opacity: .85 * q}}>{s.line2}</div> : null}
       <div style={{marginTop: tall ? 60 : 40, background: a, color: C.ink, ...B, fontWeight: 600, fontSize: tall ? 50 : 42, padding: tall ? '26px 60px' : '20px 48px', borderRadius: 999, transform: `scale(${r})`, boxShadow: `0 20px 60px -10px ${a}`}}>
