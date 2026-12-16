@@ -240,8 +240,8 @@
   "brand": "brothers-school",
   "at": "2026-12-17T18:30:00+01:00",
   "kind": "image",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w2b/b-1217-feed.jpg",
-  "caption": "🕗 مدرسة الإخوة مفتوحة كل أيام الأسبوع من 08:00 إلى 20:00\n\n📝 سجّلوا إلكترونياً على brothersschool.com\n📲 بوت تيليغرام @BrothersSchool04Bot: اكتبوا «توقيت» أو «رصيدي»\n\n📞 للتسجيل والاستفسار: 0657190203\n🕗 كل أيام الأسبوع من 08:00 إلى 20:00\n📝 التسجيل الإلكتروني: brothersschool.com\n\n#مدرسة_الإخوة #BrothersSchool #أم_البواقي #دروس_الدعم #بكالوريا #شهادة_التعليم_المتوسط #تعليم #الجزائر",
+  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-bs2/b-1217-feed.jpg",
+  "caption": "🆕 أفواج جديدة انطلقت مؤخراً في مدرسة الإخوة!\n\n📘 ثالثة ثانوي: الإنجليزية (الشعب الأدبية) مع الأستاذة يوسفي\n📗 ثالثة ثانوي: الفرنسية (الشعب العلمية) مع الأستاذة زغدار\n📙 أولى ثانوي: الإنجليزية (الشعب العلمية) مع الأستاذة شيباني\n📕 ثانية وثالثة ثانوي: اللغة العربية مع الأستاذة بركاني\n🇫🇷 الفرنسية العامة للكبار مع الأستاذة حمايزية\n🇩🇪 الألمانية مع الأستاذة هاجر\n\nالأماكن محدودة، اتصلوا بنا لمعرفة المواعيد وحجز مكانكم 👇\n📞 0657190203\n📝 brothersschool.com\n\n#مدرسة_الإخوة #BrothersSchool #أم_البواقي #بكالوريا #دروس_الدعم #تعلم_اللغات",
   "approved": true
  },
  {
@@ -303,7 +303,7 @@
   "brand": "brothers-school",
   "at": "2026-12-17T17:00:00+01:00",
   "kind": "story",
-  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w2b/b-1217-story.jpg",
+  "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-bs2/b-1217-story.jpg",
   "caption": "",
   "approved": true
  },
@@ -341,7 +341,8 @@
   "kind": "video",
   "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w2b/b-1217-reel.mp4",
   "caption": "🧠 أربع تقنيات للحفظ يستعملها المتفوقون. أيّها تجرّب أولاً؟\n\n📞 للتسجيل والاستفسار: 0657190203\n🕗 كل أيام الأسبوع من 08:00 إلى 20:00\n📝 التسجيل الإلكتروني: brothersschool.com\n\n#مدرسة_الإخوة #BrothersSchool #أم_البواقي #دروس_الدعم #بكالوريا #شهادة_التعليم_المتوسط #تعليم #الجزائر",
-  "approved": true
+  "approved": false,
+  "note": "postponed 2026-12-16 (owner: old template)"
  },
  {
   "id": "b-1213-trip",
