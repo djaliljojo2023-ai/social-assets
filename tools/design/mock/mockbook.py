@@ -11,8 +11,9 @@ from PIL import Image, ImageDraw
 D = os.path.dirname(os.path.abspath(__file__))
 OFF = (11, 2)                       # cutout offset inside template-src.jpg
 # front-cover face corners in template-src.jpg coordinates: TL, TR, BR, BL
-QUAD = np.float32([[92, 81.5], [910.5, 30], [896.5, 1204], [100.5, 1283.5]])
-TRUE_RATIO = 1.538                  # template book is 13x20 cm
+QUAD = np.float32([[92, 79.5], [910.5, 28], [896.5, 1204], [100.5, 1283.5]])
+TRUE_RATIO = 1.538
+PAD = 40                            # px of shadow margin added left and below the book                  # template book is 13x20 cm
 
 def make(front, out, paper='cream'):
     src = np.asarray(Image.open(os.path.join(D, 'template-src.jpg')).convert('RGB')).astype(np.float32)
@@ -51,8 +52,23 @@ def make(front, out, paper='cream'):
     rgb = warped * face[..., None] + base * (1 - face[..., None])
     a = alpha
     img = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
-    img = img.crop(img.getchannel('A').getbbox()); img.save(out)
-    return img.size
+    img = img.crop(img.getchannel('A').getbbox())
+    # contact + ambient shadow where the book touches the surface (light from the right -> falls left)
+    bw, bh = img.size; P = PAD
+    A = np.asarray(img.getchannel('A')).astype(np.float32) / 255
+    sh = np.zeros((bh + P, bw + P), np.float32)
+    for x in range(bw):
+        ys = np.nonzero(A[:, x] > 0.5)[0]
+        if len(ys): yb = ys[-1]; sh[yb - 2:yb + 3, x + P] = 1.0
+    contact = cv2.GaussianBlur(sh, (0, 0), 2.2)
+    amb = cv2.GaussianBlur(np.roll(sh, -int(P * 0.35), axis=1) * 1.0, (0, 0), 9)
+    amb = cv2.GaussianBlur(cv2.dilate(np.roll(sh, -int(P * 0.35), axis=1), np.ones((9, 9), np.uint8)), (0, 0), 10)
+    shadow = np.clip(contact * 1.1 + amb * 0.55, 0, 0.95)
+    canvas = Image.new('RGBA', (bw + P, bh + P), (0, 0, 0, 0))
+    canvas.putalpha(Image.fromarray((shadow * 255).astype(np.uint8)))
+    sc = Image.new('RGBA', canvas.size, (14, 9, 5, 0)); sc.putalpha(canvas.getchannel('A'))
+    sc.alpha_composite(img, (P, 0)); sc.save(out)
+    return sc.size
 
 if __name__ == '__main__':
     print(make(sys.argv[1], sys.argv[2], 'white' if len(sys.argv) > 3 and sys.argv[3] == 'white' else 'cream'))

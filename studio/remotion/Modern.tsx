@@ -103,16 +103,19 @@ const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string;
 // (tools/design/mock/mockbook.py -> public/mock/<cover>.png), standing on the usual walnut shelf.
 // Light comes from the right in that photo, so the soft cast shadow falls to the left on the wall.
 const MockShelf: React.FC<{src: string; w: number; delay?: number}> = ({src, w, delay = 6}) => {
-  const p = useIn(delay); const T = 30; const TOP = Math.round(w * 0.13);
+  // mock PNG = 901px-wide book + 40px shadow margin on the left and bottom (tools/design/mock/mockbook.py)
+  const p = useIn(delay); const T = 30; const TOP = Math.round(w * 0.16); const k = w / 901; const pad = 40 * k;
+  const base = T + TOP * 0.18; // the book's nearest corner stands just behind the plank's front edge
   return (
-    <div style={{position: 'relative', width: w, opacity: Math.min(1, p * 1.4), paddingBottom: T + TOP * 0.35}}>
-      <div style={{position: 'absolute', left: '-12%', right: '-12%', bottom: T, height: TOP, background: 'linear-gradient(180deg, #3f2a1c 0%, #5e412b 55%, #7d5a3d 100%)', clipPath: 'polygon(4% 0, 96% 0, 100% 100%, 0 100%)'}} />
-      <div style={{position: 'absolute', left: '-12%', right: '-12%', bottom: 0, height: T, borderRadius: 2,
-        background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)', boxShadow: '0 34px 40px -16px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
-      <div style={{position: 'relative', transform: `translateY(${(1 - p) * -100}px)`}}>
-        <div style={{position: 'absolute', left: '-9%', width: '92%', top: '6%', bottom: '2%', background: 'rgba(0,0,0,.55)', filter: 'blur(26px)', borderRadius: 10}} />
-        <div style={{position: 'absolute', left: '2%', right: '-1%', bottom: -6, height: 22, transform: 'rotate(-5deg)', transformOrigin: 'left center', background: 'radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0))', filter: 'blur(4px)'}} />
-        <Img src={src} style={{position: 'relative', width: w, height: 'auto', display: 'block'}} />
+    <div style={{position: 'relative', width: w, opacity: Math.min(1, p * 1.4)}}>
+      <div style={{position: 'absolute', left: '-12%', right: '-12%', bottom: 0, height: T + TOP}}>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: T, height: TOP, background: 'linear-gradient(180deg, #3b2719 0%, #5a3e29 50%, #7a573b 100%)', clipPath: 'polygon(3.5% 0, 96.5% 0, 100% 100%, 0 100%)'}} />
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: T, borderRadius: 2,
+          background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)', boxShadow: '0 34px 40px -16px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
+      </div>
+      <div style={{position: 'relative', marginBottom: base - pad, transform: `translateY(${(1 - p) * -100}px)`}}>
+        <div style={{position: 'absolute', left: '-10%', width: '90%', top: '8%', bottom: '6%', background: 'rgba(0,0,0,.5)', filter: 'blur(28px)', borderRadius: 10}} />
+        <Img src={src} style={{position: 'relative', display: 'block', width: w + pad, height: 'auto', marginLeft: -pad}} />
       </div>
     </div>
   );
