@@ -86,3 +86,18 @@ for v in ITEMS.values():
 for v in ITEMS.values():
     for s in ([v['scene']] if 'scene' in v else v['scenes']):
         for k in [k for k, x in s.items() if x is None]: del s[k]
+# 2026-12-16 owner-approved mockup model: the owner's photographed book with each FRONT cover swapped in
+# (tools/design/mock/mockbook.py), on the walnut shelf. Arabic books only; academic books get white pages.
+import os as _os, sys as _sys
+_R = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '../../..'))
+_sys.path.insert(0, _os.path.join(_R, 'tools/design/mock'))
+WHITE = {'f22.jpg', 'f12.jpg', 'fb05.jpg'}
+def _mock(c):
+    out = _os.path.join(_R, 'studio/public/mock', c.replace('.jpg', '.png'))
+    if not _os.path.exists(out):
+        import mockbook; _os.makedirs(_os.path.dirname(out), exist_ok=True)
+        mockbook.make(_os.path.join(_R, 'studio/public/covers', c), out, 'white' if c in WHITE else 'cream')
+    return _os.path.basename(out)
+for v in ITEMS.values():
+    for s in ([v['scene']] if 'scene' in v else v['scenes']):
+        if s.get('type') == 'book' and not s.get('ltr') and s['cover'].startswith('f'): s['mock'] = _mock(s['cover'])

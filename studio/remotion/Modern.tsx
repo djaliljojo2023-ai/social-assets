@@ -9,7 +9,7 @@ const C = {ink: '#0f1016', ink2: '#1b1d27', gold: '#d8b36a', paper: '#f7f2ea', w
 
 export type Scene =
   | {type: 'hook'; dur?: number; cover?: string; kicker?: string; text: string; accent?: string; book?: boolean; ratio?: number; ltr?: boolean; foot?: string}
-  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean; ratio?: number}
+  | {type: 'book'; dur?: number; cover: string; accent?: string; kicker?: string; title: string; author?: string; hook?: string; badge?: string; ltr?: boolean; photo?: boolean; ratio?: number; mock?: string}
   | {type: 'quote'; dur?: number; text: string; by?: string; cover?: string; accent?: string}
   | {type: 'steps'; dur?: number; kicker?: string; title: string; steps: string[]; accent?: string; foot?: string}
   | {type: 'grid'; dur?: number; kicker?: string; title: string; sub?: string; covers: string[]; accent?: string}
@@ -94,6 +94,25 @@ const Cover3D: React.FC<{src: string; w: number; delay?: number; accent: string;
           <Book3D src={src} w={w} h={h} ltr={ltr} turn={turn} />
         </div>
         <div style={{position: 'absolute', left: '-3%', right: '-6%', bottom: -3, height: 10, background: 'radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,0))', filter: 'blur(2px)'}} />
+      </div>
+    </div>
+  );
+};
+
+// 2026-12-16 owner-approved mockup: the owner's photographed book with the cover swapped in
+// (tools/design/mock/mockbook.py -> public/mock/<cover>.png), standing on the usual walnut shelf.
+// Light comes from the right in that photo, so the soft cast shadow falls to the left on the wall.
+const MockShelf: React.FC<{src: string; w: number; delay?: number}> = ({src, w, delay = 6}) => {
+  const p = useIn(delay); const T = 30; const TOP = Math.round(w * 0.13);
+  return (
+    <div style={{position: 'relative', width: w, opacity: Math.min(1, p * 1.4), paddingBottom: T + TOP * 0.35}}>
+      <div style={{position: 'absolute', left: '-12%', right: '-12%', bottom: T, height: TOP, background: 'linear-gradient(180deg, #3f2a1c 0%, #5e412b 55%, #7d5a3d 100%)', clipPath: 'polygon(4% 0, 96% 0, 100% 100%, 0 100%)'}} />
+      <div style={{position: 'absolute', left: '-12%', right: '-12%', bottom: 0, height: T, borderRadius: 2,
+        background: 'linear-gradient(180deg, #a07a58 0, #6e4c33 3px, #5a3c27 45%, #3d281a 100%)', boxShadow: '0 34px 40px -16px rgba(0,0,0,.9), 0 8px 10px -6px rgba(0,0,0,.7)'}} />
+      <div style={{position: 'relative', transform: `translateY(${(1 - p) * -100}px)`}}>
+        <div style={{position: 'absolute', left: '-9%', width: '92%', top: '6%', bottom: '2%', background: 'rgba(0,0,0,.55)', filter: 'blur(26px)', borderRadius: 10}} />
+        <div style={{position: 'absolute', left: '2%', right: '-1%', bottom: -6, height: 22, transform: 'rotate(-5deg)', transformOrigin: 'left center', background: 'radial-gradient(closest-side, rgba(0,0,0,.8), rgba(0,0,0,0))', filter: 'blur(4px)'}} />
+        <Img src={src} style={{position: 'relative', width: w, height: 'auto', display: 'block'}} />
       </div>
     </div>
   );
@@ -225,7 +244,7 @@ const BookS: React.FC<{s: Extract<Scene, {type: 'book'}>}> = ({s}) => {
   return (<AbsoluteFill><Bg accent={a} cover={s.cover} /><Brand />
     <AbsoluteFill style={{direction: 'rtl', padding: tall ? '230px 80px 150px' : '160px 80px 70px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: tall ? 64 : 44}}>
       <div style={{position: 'relative'}}>
-        {s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 540 : 360} accent={a} ltr={s.ltr} ratio={s.ratio} />}
+        {s.mock ? <MockShelf src={staticFile('mock/' + s.mock)} w={tall ? 560 : 380} /> : s.photo ? <Photo src={cov(s.cover)} w={tall ? 760 : 500} accent={a} /> : <Cover3D src={cov(s.cover)} w={tall ? 540 : 360} accent={a} ltr={s.ltr} ratio={s.ratio} />}
       </div>
       <div style={{textAlign: 'center', color: '#fff', maxWidth: tall ? 900 : 900}}>
         <div style={{display: 'flex', gap: 14, justifyContent: 'center', alignItems: 'center'}}>
