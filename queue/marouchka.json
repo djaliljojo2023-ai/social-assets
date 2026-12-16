@@ -428,22 +428,20 @@
  {
   "id": "m-1216-story",
   "brand": "marouchka",
-  "at": "2026-12-16T20:00:00+01:00",
+  "at": "2026-12-16T20:45:00+01:00",
   "kind": "story",
   "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w3m/m-1216-story.jpg",
   "caption": "",
-  "approved": false,
-  "hold_note": "owner: new mockup model, preview first"
+  "approved": true
  },
  {
   "id": "m-1216-reel",
   "brand": "marouchka",
-  "at": "2026-12-16T21:00:00+01:00",
+  "at": "2026-12-16T20:46:00+01:00",
   "kind": "video",
   "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w3m/m-1216-reel.mp4",
   "caption": "📚 فكر، أعمال، وشعر… في رفّ واحد\n\n📖 الفردانية في فلسفة جيل ليبوفتسكي · عائشة مذكور\n📖 إدارة الأعمال للمبتدئين · زاهية أنس\n📖 صراع الصمت · سامية حمزاوي\n\n🛒 اطلبه الآن من متجرنا الجديد:\nwww.editionsmarouchka.com/shop\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #bookstagram #booktok",
-  "approved": false,
-  "hold_note": "owner: new mockup model, preview first"
+  "approved": true
  },
  {
   "id": "m-1217-feed",
