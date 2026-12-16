@@ -42,6 +42,6 @@ for n, q in C.items():
     H = 1200; W = int(round(H * w / h))
     M = cv2.getPerspectiveTransform(P, np.float32([[0, 0], [W, 0], [W, H], [0, H]]))
     out = cv2.warpPerspective(im, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
-    m = int(H * {'b42': 0.006, 'b05': 0.008, 'c39': 0.04}.get(n, 0.025)); out = out[m:H - m, m:W - m]
+    m = int(H * {'b42': 0.006, 'b05': 0.008, 'c39': 0.04, '22': 0.004}.get(n, 0.025)); out = out[m:H - m, m:W - m]
     cv2.imwrite(f'studio/public/covers/f{n}.jpg', out, [cv2.IMWRITE_JPEG_QUALITY, 93])
     print(n, 'snapped' if P is not p else 'hand', round(W / H, 3))

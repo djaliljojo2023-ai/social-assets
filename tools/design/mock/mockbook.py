@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 D = os.path.dirname(os.path.abspath(__file__))
 OFF = (11, 2)                       # cutout offset inside template-src.jpg
 # front-cover face corners in template-src.jpg coordinates: TL, TR, BR, BL
-QUAD = np.float32([[92, 79.5], [910.5, 28], [896.5, 1204], [100.5, 1283.5]])
+QUAD = np.float32([[92, 79.5], [913.5, 28], [899.5, 1206.5], [100.5, 1286]])  # right/bottom pushed past the cutout so no template cover edge survives
 TRUE_RATIO = 1.538
 PAD = 40                            # px of shadow margin added left and below the book                  # template book is 13x20 cm
 
