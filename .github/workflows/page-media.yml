@@ -3,17 +3,25 @@ on:
   workflow_dispatch:
     inputs:
       brand: {default: brothers-school}
+      cleanup: {default: '0', description: '1 = only delete the temporary release'}
 permissions:
   contents: write
 jobs:
   get:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: PYTHONPATH=tools python3 tools/page_media.py "${{ inputs.brand }}"
+      - if: inputs.cleanup == '1'
+        run: gh release delete page-media-tmp -R ${{ github.repository }} -y --cleanup-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: inputs.cleanup != '1'
+        uses: actions/checkout@v4
+      - if: inputs.cleanup != '1'
+        run: PYTHONPATH=tools python3 tools/page_media.py "${{ inputs.brand }}"
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-      - name: seal (only Claude's private key can open it) and hand off via temporary release
+      - if: inputs.cleanup != '1'
+        name: seal (only Claude's private key can open it) and hand off via temporary release
         run: |
           cd pm && zip -qr ../pm.zip . && cd ..
           K=$(openssl rand -hex 32); export K
