@@ -1,0 +1,17 @@
+name: page-media
+on:
+  workflow_dispatch:
+    inputs:
+      brand: {default: brothers-school}
+permissions:
+  contents: read
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=tools python3 tools/page_media.py "${{ inputs.brand }}"
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: {name: page-media, path: pm, retention-days: 1}
