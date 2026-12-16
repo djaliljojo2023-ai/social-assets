@@ -432,7 +432,8 @@
   "kind": "story",
   "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w3m/m-1216-story.jpg",
   "caption": "",
-  "approved": true
+  "approved": false,
+  "hold_note": "owner: new mockup model, preview first"
  },
  {
   "id": "m-1216-reel",
@@ -441,7 +442,8 @@
   "kind": "video",
   "media": "https://raw.githubusercontent.com/djaliljojo2023-ai/social-assets/main/posts/2026-12-w3m/m-1216-reel.mp4",
   "caption": "📚 فكر، أعمال، وشعر… في رفّ واحد\n\n📖 الفردانية في فلسفة جيل ليبوفتسكي · عائشة مذكور\n📖 إدارة الأعمال للمبتدئين · زاهية أنس\n📖 صراع الصمت · سامية حمزاوي\n\n🛒 اطلبه الآن من متجرنا الجديد:\nwww.editionsmarouchka.com/shop\n📩 واتساب: 0697717050\n🚚 التوصيل لكل الولايات والدفع عند الاستلام\n\n#ريلز #ماروشكا_للطباعة_والنشر_والتوزيع #كتب #قراءة #روايات #كتب_عربية #اقرأ #مكتبة #الجزائر #كتب_جزائرية #bookstagram #booktok",
-  "approved": true
+  "approved": false,
+  "hold_note": "owner: new mockup model, preview first"
  },
  {
   "id": "m-1217-feed",
