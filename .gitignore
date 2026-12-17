@@ -7,3 +7,6 @@ tools/design/out/
 tools/design/package-lock.json
 tools/design/w2b/b-12*
 tools/design/w2b/posts.json
+
+# reel music build intermediates
+tools/design/**/*-music.m4a*
