@@ -26,10 +26,10 @@ WINTER = [NOV1[1], NOV1[3], NOV2[0], NOV2[5], NOV1[2], NOV2[1]]
 DARK = [NOV1[0], NOV2[3], NOV2[4], NOV1[4], NOV2[2]]
 ITEMS = {
  # Fri 18: coming soon (newest: staff #قريبا posts 14-15 Dec)
- 'm-1218-feed': dict(kind='carousel', scenes=[grid('قريباً من ماروشكا', 'ثلاث روايات في الطريق', 'أحدث ما سيصدر عن دار ماروشكا', SOON, RED)]
+ 'm-1218-feed': dict(kind='carousel', scenes=[grid('قريباً من ماروشكا', 'ثلاثة إصدارات في الطريق', 'أحدث ما سيصدر عن دار ماروشكا', SOON, RED)]
     + [B(b, accent=RED, badge='قريباً') for b in SOON] + [dict(CTA, shop=False, accent=RED, line1='أيّها تنتظر أكثر؟', line2='تابعونا ليصلكم موعد الصدور')]),
  'm-1218-story': dict(kind='still', comp='MStory', scene=B(SOON[0], hook='من يفهم اللعبة لا يُخدع', accent=RED, badge='قريباً')),
- 'm-1218-reel': dict(kind='reel', music=('mystery', 18), scenes=[dict(type='hook', cover='ns-room17.jpg', accent=RED, kicker='قريباً', text='ثلاث روايات جديدة في الطريق… أيّها تنتظر؟', dur=3.4)]
+ 'm-1218-reel': dict(kind='reel', music=('mystery', 18), scenes=[dict(type='hook', cover='ns-room17.jpg', accent=RED, kicker='قريباً', text='ثلاثة إصدارات جديدة في الطريق… أيّها تنتظر؟', dur=3.4)]
     + [B(b, accent=RED, dur=3.0, badge='قريباً') for b in SOON] + [dict(CTA, shop=False, cover='ns-room17.jpg', accent=RED, line1='قريباً من ماروشكا', line2='تابعونا ليصلكم موعد الصدور')]),
  # Sat 19: Room 17 spotlight + winter holiday
  'm-1219-feed': dict(kind='still', comp='MFeed', scene=B(SOON[1], hook='ماذا لو استيقظت في مكان لا تعرف كيف وصلت إليه؟', accent=RED, badge='قريباً')),
@@ -103,3 +103,5 @@ def _mock(c):
 for v in ITEMS.values():
     for s in ([v['scene']] if 'scene' in v else v['scenes']):
         if s.get('type') == 'book' and not s.get('ltr') and s['cover'].startswith('f'): s['mock'] = _mock(s['cover'])
+# coming-soon books are not in the shop yet: no "available now" footer on their shelf
+ITEMS['m-1218-feed']['scenes'][0]['foot'] = ''
