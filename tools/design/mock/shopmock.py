@@ -37,23 +37,29 @@ def shop(front, out, paper='cream', S=1000):
         while len(hull) >= 2 and (hull[-1][0] - hull[-2][0]) * (q[1] - hull[-2][1]) - (hull[-1][1] - hull[-2][1]) * (q[0] - hull[-2][0]) > 0:
             hull.pop()
         hull.append(q)
-    while len(hull) > 2 and abs(hull[1][1] - hull[0][1]) > 1.5 * max(1, hull[1][0] - hull[0][0]):
+    while len(hull) > 2 and abs(hull[1][1] - hull[0][1]) > 4 * max(1, hull[1][0] - hull[0][0]):
         hull.pop(0)                 # steep end = vertical side edge, not floor contact
-    while len(hull) > 2 and abs(hull[-1][1] - hull[-2][1]) > 1.5 * max(1, hull[-1][0] - hull[-2][0]):
+    while len(hull) > 2 and abs(hull[-1][1] - hull[-2][1]) > 4 * max(1, hull[-1][0] - hull[-2][0]):
         hull.pop()
     x_lo, x_hi = hull[0][0], hull[-1][0]
     pts = [q for q in pts if x_lo <= q[0] <= x_hi]
     hx = np.array([p[0] for p in hull], np.float32); hy = np.array([p[1] for p in hull], np.float32)
     for x, yb in pts:
         if yb >= np.interp(x, hx, hy) - 2: base[y0 + yb, x0 + x] = 1
-    # floor shadow: the base line dragged back-left along the ground (light from the right), fading and
-    # softening with distance, so it reads as a shadow lying on the floor and not as an outline
+    # ground footprint of the book: back-left corner (top of the page-block diagonal), front-left corner
+    # (lowest point), front-right corner, and the hidden back-right corner (parallelogram). Shadows are built
+    # from this whole footprint so the back of the book sits on the floor too, not only its front edges.
+    BL = np.float32(hull[0]); FL = np.float32(max(hull, key=lambda q: q[1])); FR = np.float32(hull[-1])
+    BR = BL + (FR - FL); off = np.float32([x0, y0])
+    foot = np.zeros((S, S), np.float32)
+    cv2.fillPoly(foot, [np.round(np.stack([BL, FL, FR, BR]) + off).astype(np.int32)], 1.0, cv2.LINE_AA)
+    # floor shadow: the footprint dragged back-left along the ground (light from the right), fading with distance
     cast = np.zeros((S, S), np.float32); L = int(h * 0.30)
     for d in range(0, L, 3):
         t = d / L; mv = np.float32([[1, 0, -d], [0, 1, -0.10 * d]])
-        cast += cv2.warpAffine(base, mv, (S, S)) * (1 - t) ** 1.6
-    cast = cv2.GaussianBlur(cast, (0, 0), 16); cast *= 0.26 / max(cast.max(), 1e-6)
-    ao = cv2.GaussianBlur(base, (0, 0), 5); ao *= 0.30 / max(ao.max(), 1e-6)
+        cast += cv2.warpAffine(foot, mv, (S, S)) * (1 - t) ** 1.6
+    cast = cv2.GaussianBlur(cast, (0, 0), 16); cast *= 0.30 / max(cast.max(), 1e-6)
+    ao = cv2.GaussianBlur(foot, (0, 0), 6); ao *= 0.50 / max(ao.max(), 1e-6)       # occlusion right round the footprint
     contact = cv2.GaussianBlur(base, (0, 0), 1.2); contact *= 0.55 / max(contact.max(), 1e-6)
     sh = np.clip(cast + ao + contact, 0, .7)
     bg = bg * (1 - sh[..., None]) + np.float32([40, 36, 32]) * sh[..., None]
