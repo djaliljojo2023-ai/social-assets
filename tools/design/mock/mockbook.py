@@ -15,7 +15,7 @@ QUAD = np.float32([[92, 79.5], [913.5, 28], [899.5, 1206.5], [100.5, 1286]])  # 
 TRUE_RATIO = 1.538
 PAD = 40                            # px of shadow margin added left and below the book                  # template book is 13x20 cm
 
-def make(front, out, paper='cream'):
+def make(front, out, paper='cream', shadow=True):
     src = np.asarray(Image.open(os.path.join(D, 'template-src.jpg')).convert('RGB')).astype(np.float32)
     cut = Image.open(os.path.join(D, 'template-cut.png'))
     H, W = src.shape[:2]
@@ -53,6 +53,8 @@ def make(front, out, paper='cream'):
     a = alpha
     img = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
     img = img.crop(img.getchannel('A').getbbox())
+    if not shadow:                  # bare book (shop images build their own floor shadow)
+        img.save(out); return img.size
     # contact + ambient shadow where the book touches the surface (light from the right -> falls left)
     bw, bh = img.size; P = PAD
     A = np.asarray(img.getchannel('A')).astype(np.float32) / 255
