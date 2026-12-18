@@ -8,9 +8,15 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mockbook
 
-def shop(front, out, paper='cream', S=1000):
+def shop(front, out, paper='cream', S=1000, ltr=False):
+    """ltr=True (French/English books): the spine goes on the LEFT, so the page block shows on the right.
+    Done by mirroring: the cover is flipped, mocked as usual, and the finished image flipped back, so the cover
+    reads correctly while the book, its light and its shadow are mirrored."""
     tmp = out + '.book.png'
+    if ltr:
+        ff = out + '.front.png'; Image.open(front).convert('RGB').transpose(Image.FLIP_LEFT_RIGHT).save(ff); front = ff
     mockbook.make(front, tmp, paper, shadow=False)
+    if ltr: os.remove(ff)
     m = Image.open(tmp); os.remove(tmp)
     k = S * 0.78 / m.height; m = m.resize((round(m.width * k), round(m.height * k)), Image.LANCZOS)
     w, h = m.size; x0 = (S - w) // 2 + 14; y0 = round(S * 0.105)
@@ -65,7 +71,9 @@ def shop(front, out, paper='cream', S=1000):
     bg = bg * (1 - sh[..., None]) + np.float32([40, 36, 32]) * sh[..., None]
     out_img = Image.fromarray(bg.clip(0, 255).astype(np.uint8)).convert('RGBA')
     out_img.alpha_composite(m, (x0, y0))
-    out_img.convert('RGB').save(out, quality=95, subsampling=0)   # 4:4:4 avoids grey blocks along the sharp cover edge
+    out_img = out_img.convert('RGB')
+    if ltr: out_img = out_img.transpose(Image.FLIP_LEFT_RIGHT)
+    out_img.save(out, quality=95, subsampling=0)   # 4:4:4 avoids grey blocks along the sharp cover edge
 
 if __name__ == '__main__':
     shop(sys.argv[1], sys.argv[2], 'white' if len(sys.argv) > 3 and sys.argv[3] == 'white' else 'cream')
