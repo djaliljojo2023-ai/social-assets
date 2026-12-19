@@ -1,7 +1,7 @@
 # Usage (from repo root): python3 tools/design/w2/build.py [ids...]  -> posts/2026-12-w3m/
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__)); from spec import ITEMS
-OUT = 'posts/2026-12-w4m'; os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('OUT', 'posts/2026-12-w4m'); os.makedirs(OUT, exist_ok=True)
 B = os.environ.get('BROWSER', '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell')
 def rx(args):
     r = subprocess.run(['npx', 'remotion', *args, f'--browser-executable={B}', '--log=error'], cwd='studio', capture_output=True, text=True)

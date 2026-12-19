@@ -105,3 +105,8 @@ for v in ITEMS.values():
         if s.get('type') == 'book' and not s.get('ltr') and s['cover'].startswith('f'): s['mock'] = _mock(s['cover'])
 # coming-soon books are not in the shop yet: no "available now" footer on their shelf
 ITEMS['m-1218-feed']['scenes'][0]['foot'] = ''
+# 2026-12-19 owner: «الصور جميعها داكنة، نوّع قليلاً بين الداكن والفاتح» -> about half the posts use the light paper look.
+LIGHT = ['m-1220-feed', 'm-1220-reel', 'm-1221-feed', 'm-1222-feed', 'm-1222-reel', 'm-1223-story', 'm-1223-reel', 'm-1224-feed']
+for _id in LIGHT:
+    v = ITEMS[_id]
+    for s in ([v['scene']] if 'scene' in v else v['scenes']): s['light'] = True
