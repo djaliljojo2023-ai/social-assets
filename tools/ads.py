@@ -6,6 +6,8 @@ import json, os, sys
 import meta
 
 CMD = os.environ.get('ADS_CMD', 'discover')
+if os.environ.get('ADS_V'):
+    meta.V = os.environ['ADS_V']; meta.G = f'https://graph.facebook.com/{meta.V}/'
 
 
 def discover():

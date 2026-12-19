@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd tools && ADS_CMD="${{ github.event.inputs.cmd }}" && ADS_CMD="${ADS_CMD:-$(cat ../ads/cmd)}" python3 ads.py
+      - run: cd tools && ADS_CMD="${{ github.event.inputs.cmd }}" && ADS_CMD="${ADS_CMD:-$(cat ../ads/cmd)}" ADS_V=v24.0 python3 ads.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
       - name: save created ids
