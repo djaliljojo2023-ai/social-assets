@@ -69,8 +69,16 @@ def create():
     """Create every campaign in ads/campaigns.json, all PAUSED. Idempotent via ads/state.json."""
     cfg = json.load(open(os.path.join(ROOT, 'ads', 'campaigns.json')))
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    acc = cfg['account']
+    acc = os.environ.get('ADS_ACCOUNT') or cfg['account']
     pg = meta.pages()[cfg['page']]
+    try:
+        _create(cfg, st, acc, pg)
+    finally:
+        json.dump(st, open(STATE, 'w'), indent=1)
+        print(json.dumps(st))
+
+
+def _create(cfg, st, acc, pg):
     for c in cfg['campaigns']:
         cs = st.setdefault(c['key'], {})
         if 'campaign' not in cs:
@@ -120,11 +128,7 @@ def status():
 
 
 if CMD == 'create':
-    try:
-        create()
-    finally:
-        if os.path.exists(STATE):
-            print(open(STATE).read())
+    create()
 elif CMD == 'status':
     status()
 elif CMD == 'discover':
