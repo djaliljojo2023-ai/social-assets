@@ -34,7 +34,23 @@ def discover():
         print('\nshared link object not readable:', str(e)[:200])
 
 
+def look():
+    p = meta.pages()['brothers-school']
+    for vid in ('1869509034090908', '1123722914046423', '4188131374662558'):
+        x = meta.call(vid, {'fields': 'id,description,picture,thumbnails{uri,is_preferred},source'}, token=p['token'])
+        th = [t['uri'] for t in (x.get('thumbnails') or {}).get('data', [])]
+        print('VID', vid, '|', (x.get('description') or '')[:300].replace(chr(10), ' '))
+        print('THUMB', vid, (th[len(th)//2] if th else x.get('picture')))
+        print('SRC', vid, x.get('source'))
+    for pid in ('111630094989388_1157020033786698', '111630094989388_1157019493786752'):
+        x = meta.call(pid, {'fields': 'id,message,full_picture,attachments{type,description,media}'}, token=p['token'])
+        print('POST', pid, '|', (x.get('message') or '')[:300].replace(chr(10), ' '))
+        print('PIC', pid, x.get('full_picture'))
+
+
 if CMD == 'discover':
     discover()
+elif CMD == 'look':
+    look()
 else:
     sys.exit(f'unknown ADS_CMD {CMD}')

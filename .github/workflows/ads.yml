@@ -17,4 +17,4 @@ jobs:
       - run: cd tools && python3 ads.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          ADS_CMD: ${{ github.event.inputs.cmd || vars.ADS_CMD || 'discover' }}
+          ADS_CMD: ${{ github.event.inputs.cmd || vars.ADS_CMD || 'look' }}
