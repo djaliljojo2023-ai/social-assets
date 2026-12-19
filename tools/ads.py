@@ -127,7 +127,40 @@ def status():
             print(key, k, oid, x.get('effective_status'), json.dumps(x.get('issues_info', ''), ensure_ascii=False)[:300])
 
 
-if CMD == 'create':
+def probe():
+    acc = json.load(open(os.path.join(ROOT, 'ads', 'campaigns.json')))['account']
+    pg = meta.pages()['brothers-school']
+    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    camp = st.get('bem-math', {}).get('campaign')
+    geo = {'countries': ['DZ']}
+    tries = [
+        ('engagement-post', camp, {'optimization_goal': 'POST_ENGAGEMENT', 'billing_event': 'IMPRESSIONS', 'targeting': {'geo_locations': geo, 'age_min': 25}}),
+        ('messenger-adult', camp, {'optimization_goal': 'CONVERSATIONS', 'billing_event': 'IMPRESSIONS', 'destination_type': 'MESSENGER', 'promoted_object': {'page_id': pg['id']}, 'targeting': {'geo_locations': geo, 'age_min': 25}}),
+    ]
+    for name, c, extra in tries:
+        try:
+            r = post(f'{acc}/adsets', dict({'name': 'probe ' + name, 'campaign_id': c, 'status': 'PAUSED'}, **extra))
+            print('OK', name, r)
+            meta.call(r['id'], post=True, params={'status': 'DELETED'})
+        except Exception as e:
+            print('FAIL', name, str(e)[:400])
+    for path, params in [('me', {'fields': 'id,name'}), (acc, {'fields': 'name,account_status,disable_reason,user_tasks,business{id,name},is_personal,capabilities'})]:
+        try:
+            print(path, json.dumps(meta.call(path, params), ensure_ascii=False)[:600])
+        except Exception as e:
+            print('FAIL', path, str(e)[:300])
+    try:
+        dbg = meta.call('debug_token', {'input_token': meta.USER_TOKEN}).get('data', {})
+        print('app', dbg.get('application'), dbg.get('app_id'), 'granular', json.dumps(dbg.get('granular_scopes', []))[:600])
+        app = meta.call(dbg.get('app_id'), {'fields': 'name'})
+        print(app)
+    except Exception as e:
+        print('FAIL dbg', str(e)[:300])
+
+
+if CMD == 'probe':
+    probe()
+elif CMD == 'create':
     create()
 elif CMD == 'status':
     status()
