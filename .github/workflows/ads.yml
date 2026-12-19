@@ -3,18 +3,23 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        default: 'discover'
+        default: 'status'
   push:
-    paths: ['.github/workflows/ads.yml', 'tools/ads.py', 'ads/**']
+    paths: ['.github/workflows/ads.yml', 'tools/ads.py', 'ads/campaigns.json', 'ads/cmd']
 permissions:
-  contents: read
+  contents: write
 concurrency: ads
 jobs:
   ads:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd tools && python3 ads.py
+      - run: cd tools && ADS_CMD="${{ github.event.inputs.cmd }}" && ADS_CMD="${ADS_CMD:-$(cat ../ads/cmd)}" python3 ads.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          ADS_CMD: ${{ github.event.inputs.cmd || vars.ADS_CMD || 'look' }}
+      - name: save created ids
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ads/state.json 2>/dev/null && git commit -qm "Record ad ids" && git push -q || echo "nothing to save"

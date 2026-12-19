@@ -48,7 +48,86 @@ def look():
         print('PIC', pid, x.get('full_picture'))
 
 
-if CMD == 'discover':
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+STATE = os.path.join(ROOT, 'ads', 'state.json')
+MSG_LINK = 'https://fb.com/messenger_doc/'
+CTA = {'type': 'MESSAGE_PAGE', 'value': {'app_destination': 'MESSENGER'}}
+
+
+def post(path, params):
+    return meta.call(path, {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v) for k, v in params.items()}, post=True)
+
+
+def image_hash(acc, rel):
+    import base64
+    with open(os.path.join(ROOT, rel), 'rb') as f:
+        r = post(f'{acc}/adimages', {'bytes': base64.b64encode(f.read()).decode()})
+    return list(r['images'].values())[0]['hash']
+
+
+def create():
+    """Create every campaign in ads/campaigns.json, all PAUSED. Idempotent via ads/state.json."""
+    cfg = json.load(open(os.path.join(ROOT, 'ads', 'campaigns.json')))
+    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    acc = cfg['account']
+    pg = meta.pages()[cfg['page']]
+    for c in cfg['campaigns']:
+        cs = st.setdefault(c['key'], {})
+        if 'campaign' not in cs:
+            cs['campaign'] = post(f'{acc}/campaigns', {
+                'name': c['name'], 'objective': 'OUTCOME_ENGAGEMENT', 'status': 'PAUSED',
+                'special_ad_categories': [], 'daily_budget': int(c['daily_budget_eur'] * 100),
+                'bid_strategy': 'LOWEST_COST_WITHOUT_CAP'})['id']
+            print('campaign', c['key'], cs['campaign'])
+        for a in c['adsets']:
+            k = 'adset:' + a['key']
+            if k not in cs:
+                t = dict(a['targeting'], targeting_automation={'advantage_audience': 0},
+                         publisher_platforms=['facebook', 'messenger'] + (['instagram'] if pg.get('ig') else []))
+                cs[k] = post(f'{acc}/adsets', {
+                    'name': a['name'], 'campaign_id': cs['campaign'], 'status': 'PAUSED',
+                    'optimization_goal': 'CONVERSATIONS', 'billing_event': 'IMPRESSIONS', 'destination_type': 'MESSENGER',
+                    'promoted_object': {'page_id': pg['id']}, 'start_time': c['start'], 'end_time': c['end'], 'targeting': t})['id']
+                print('adset', k, cs[k])
+            for ad in c['ads']:
+                ka = f"ad:{a['key']}:{ad['key']}"
+                if ka in cs:
+                    continue
+                spec = {'page_id': pg['id']}
+                if pg.get('ig'):
+                    spec['instagram_user_id'] = pg['ig']
+                if ad.get('video_id'):
+                    spec['video_data'] = {'video_id': ad['video_id'], 'image_hash': image_hash(acc, ad['thumb']),
+                                          'message': ad['message'], 'title': ad['headline'],
+                                          'call_to_action': dict(CTA, value=dict(CTA['value'], link=MSG_LINK))}
+                else:
+                    spec['link_data'] = {'image_hash': image_hash(acc, ad['image']), 'message': ad['message'],
+                                         'name': ad['headline'], 'link': MSG_LINK, 'call_to_action': CTA}
+                cr = post(f'{acc}/adcreatives', {'name': f"{c['key']}-{ad['key']}", 'object_story_spec': spec})['id']
+                cs[ka] = post(f'{acc}/ads', {'name': f"{a['name']} - {ad['key']}", 'adset_id': cs[k],
+                                             'creative': {'creative_id': cr}, 'status': 'PAUSED'})['id']
+                print('ad', ka, cs[ka])
+        json.dump(st, open(STATE, 'w'), indent=1)
+    json.dump(st, open(STATE, 'w'), indent=1)
+
+
+def status():
+    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    for key, cs in st.items():
+        for k, oid in cs.items():
+            x = meta.call(oid, {'fields': 'name,effective_status,status' + (',issues_info' if k.startswith('ad') else '')})
+            print(key, k, oid, x.get('effective_status'), json.dumps(x.get('issues_info', ''), ensure_ascii=False)[:300])
+
+
+if CMD == 'create':
+    try:
+        create()
+    finally:
+        if os.path.exists(STATE):
+            print(open(STATE).read())
+elif CMD == 'status':
+    status()
+elif CMD == 'discover':
     discover()
 elif CMD == 'look':
     look()

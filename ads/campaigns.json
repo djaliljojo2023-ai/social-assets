@@ -1,0 +1,125 @@
+{
+ "account": "act_261256877850657",
+ "page": "brothers-school",
+ "campaigns": [
+  {
+   "key": "bem-math",
+   "name": "BEM 2027 رياضيات - صوادق أنور",
+   "daily_budget_eur": 5,
+   "start": "2026-12-20T07:00:00+0100",
+   "end": "2026-12-23T12:00:00+0100",
+   "adsets": [
+    {
+     "key": "parents",
+     "name": "أولياء 30-55",
+     "age_min": 30,
+     "age_max": 55,
+     "targeting": {
+      "geo_locations": {
+       "custom_locations": [
+        {
+         "latitude": 35.8754,
+         "longitude": 7.1135,
+         "radius": 25,
+         "distance_unit": "kilometer"
+        }
+       ],
+       "location_types": [
+        "home",
+        "recent"
+       ]
+      },
+      "age_min": 30,
+      "age_max": 55
+     }
+    },
+    {
+     "key": "students",
+     "name": "تلاميذ 14-17",
+     "age_min": 14,
+     "age_max": 17,
+     "targeting": {
+      "geo_locations": {
+       "custom_locations": [
+        {
+         "latitude": 35.8754,
+         "longitude": 7.1135,
+         "radius": 25,
+         "distance_unit": "kilometer"
+        }
+       ],
+       "location_types": [
+        "home",
+        "recent"
+       ]
+      },
+      "age_min": 14,
+      "age_max": 17
+     }
+    }
+   ],
+   "ads": [
+    {
+     "key": "v1",
+     "image": "ads/2026-12-bem-math/feed-4x5.jpg",
+     "headline": "دورة رياضيات BEM 2027",
+     "message": "ولدك في 4 متوسط؟ امتحان BEM 2027 يقترب، والرياضيات هي المادة التي تصنع الفرق في المعدل 📐\nدورة مراجعة شاملة مع الأستاذ صوادق أنور، لتحقيق أفضل النتائج.\n📅 الأربعاء 23 ديسمبر، الساعة 13:30\n📍 التسجيل في مدرسة الرحاب للمعارف وأكاديمية الإخوة، أم البواقي\n📞 0657190203\nالأماكن محدودة، راسلنا الآن واحجز مكانه 👇"
+    },
+    {
+     "key": "v2",
+     "image": "ads/2026-12-bem-math/feed-4x5.jpg",
+     "headline": "احجز مكانك قبل الأربعاء",
+     "message": "بقيت أيام قليلة فقط ⏳\nمراجعة شاملة في الرياضيات لتلاميذ 4 متوسط، استعدادًا لـ BEM 2027، مع الأستاذ صوادق أنور.\n📅 الأربعاء 23 ديسمبر، 13:30، أم البواقي\n📞 0657190203\nاحجز مكانك برسالة واحدة 👇"
+    },
+    {
+     "key": "v3",
+     "image": "ads/2026-12-bem-math/feed-4x5.jpg",
+     "headline": "مراجعة رياضيات 4 متوسط",
+     "message": "الرياضيات تخوّفك في BEM؟ 🤔\nفي حصة واحدة نراجعو أهم الدروس والتمارين مع الأستاذ صوادق أنور.\n📅 الأربعاء 23 ديسمبر، 13:30\n📍 أكاديمية الإخوة ومدرسة الرحاب، أم البواقي\nقول لوالديك وسجّل الآن 👇"
+    }
+   ]
+  },
+  {
+   "key": "english",
+   "name": "فوج إنجليزية من الصفر - سماتي",
+   "daily_budget_eur": 4,
+   "start": "2026-12-20T07:00:00+0100",
+   "end": "2026-12-27T12:00:00+0100",
+   "adsets": [
+    {
+     "key": "adults",
+     "name": "شباب وأولياء 16-45",
+     "age_min": 16,
+     "age_max": 45,
+     "targeting": {
+      "geo_locations": {
+       "custom_locations": [
+        {
+         "latitude": 35.8754,
+         "longitude": 7.1135,
+         "radius": 25,
+         "distance_unit": "kilometer"
+        }
+       ],
+       "location_types": [
+        "home",
+        "recent"
+       ]
+      },
+      "age_min": 16,
+      "age_max": 45
+     }
+    }
+   ],
+   "ads": [
+    {
+     "key": "reel",
+     "video_id": "1869509034090908",
+     "thumb": "ads/2026-12-bem-math/english-thumb.jpg",
+     "headline": "إنجليزية من الصفر",
+     "message": "🇬🇧 تحلم تتكلم الإنجليزية لكن ما تعرف من وين تبدا؟\nافتتاح فوج جديد بلغة الإنجليزية من الصفر مع الأستاذة منة الله سماتي، في مدرسة الإخوة Brother's School.\n🕓 كل أحد على الساعة 16:00\n📍 حي تاقوفت، أم البواقي\n📞 0657190203\nالأماكن محدودة، راسلنا واحجز مكانك 👇"
+    }
+   ]
+  }
+ ]
+}
