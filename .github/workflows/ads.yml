@@ -1,0 +1,20 @@
+name: ads
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        default: 'discover'
+  push:
+    paths: ['.github/workflows/ads.yml', 'tools/ads.py', 'ads/**']
+permissions:
+  contents: read
+concurrency: ads
+jobs:
+  ads:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd tools && python3 ads.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          ADS_CMD: ${{ github.event.inputs.cmd || vars.ADS_CMD || 'discover' }}
