@@ -14,6 +14,10 @@ FOR = [('n01.jpg', "Ce qu'il reste de nous", 'رواية بالفرنسية', '�
        ('nc39.jpg', 'Revived out of ash', 'رواية بالإنجليزية', 'Razika Bennila'), ('nb05.jpg', 'Résumé de français', 'ملخّص للبكالوريا', 'أمال عقون')]
 MIX = [('n22.jpg', 'الفردانية في فلسفة جيل ليبوفتسكي', 'كتاب أكاديمي', 'عائشة مذكور'), ('n12.jpg', 'إدارة الأعمال للمبتدئين', 'تنمية بشرية', 'زاهية أنس'),
        ('n36.jpg', 'صراع الصمت', 'ديوان شعري', 'سامية حمزاوي')]
+# 2026-12-23 owner: «تعيد في نفس المنشورات» -> books never featured before (shop flat fronts, fz-*)
+FRESH = [('fz-3ahd.jpg', 'عهد', 'رواية', 'ردينة بوخاري'), ('fz-saa.jpg', 'ساعة قبل الموت', 'رواية', 'لينا حريشة'),
+         ('fz-banafsaj.jpg', 'بنفسج الروح', 'خواطر ونصوص', 'خديجة سندس حمادوش'), ('fz-ountha.jpg', 'أنثى ثرية', 'تنمية ذاتية', 'ل.إ'),
+         ('fz-youssoufi.jpg', 'قلب يوسفي', 'رواية', 'منية بومرزاق'), ('fz-ramad.jpg', 'من الرماد ولدت الأخصائية', 'تنمية ذاتية', 'خولة بوحديد')]
 STEPS = ['قراءة المخطوطة', 'تدقيق لغوي وإخراج فني', 'تصميم غلاف احترافي', 'ردمك وإيداع قانوني', 'طباعة عالية الجودة', 'توزيع ومتجر إلكتروني']
 SHOP = ['ادخل إلى editionsmarouchka.com/shop', 'اختر كتابك', 'أدخل عنوانك', 'ادفع عند الاستلام']
 CTA = dict(type='cta', dur=3.6)
@@ -57,16 +61,15 @@ ITEMS = {
  # Wed 23: other languages + thought
  'm-1223-feed': dict(kind='carousel', scenes=[grid('بالفرنسية والإنجليزية', 'نقرأ بأكثر من لغة', 'إصدارات 2026 بالفرنسية والإنجليزية', FOR, TEAL)]
     + [B(b, accent=TEAL) for b in FOR] + [dict(CTA, accent=TEAL, line1='هل تقرأ بالفرنسية أو الإنجليزية؟', line2='اطلبها الآن من متجرنا')]),
- 'm-1223-story': dict(kind='still', comp='MStory', scene=B(MIX[0], hook='كتاب أكاديمي جديد', accent=BLUE)),
+ 'm-1223-story': dict(kind='still', comp='MStory', scene=B(FRESH[0], badge='من إصداراتنا', hook='حكاية حبّ ترك أثره في القلب', accent=WINE)),
  'm-1223-reel': dict(kind='reel', music=('bright', 23), scenes=[dict(type='hook', cover='n12.jpg', accent=BLUE, kicker='إصدارات متنوعة', text='فكر، أعمال، وشعر… في رفّ واحد', dur=3.2)]
     + [B(b, accent=BLUE, dur=3.0) for b in MIX] + [dict(CTA, cover='n12.jpg', accent=BLUE, line2='التوصيل لكل الولايات')]),
  # Thu 24: gift a book
- 'm-1224-feed': dict(kind='still', comp='MFeed', scene=dict(type='steps', kicker='هدية العطلة', title='أهدِ كتاباً في 4 خطوات', steps=SHOP, accent=WINE, foot='أو اطلبه على واتساب')),
+ 'm-1224-feed': dict(kind='still', comp='MFeed', scene=B(FRESH[1], badge='من إصداراتنا', hook='رحلة حافلة بالمخاطر… وشظايا تحمل أسرارًا', accent=GOLD)),
  'm-1224-story': dict(kind='still', comp='MStory', scene=dict(type='quote', text='أجمل هدية: عالمٌ كامل بين دفّتي كتاب.', by='دار ماروشكا', accent=WINE)),
- 'm-1224-reel': dict(kind='reel', music=('bright', 24), scenes=[dict(type='hook', cover='n48.jpg', accent=WINE, kicker='هدية العطلة', text='ابحث عن هدية تبقى؟ أهدِ كتاباً', dur=3.2),
-    dict(type='grid', kicker='editionsmarouchka.com', title='اختر الهدية', covers=['n48.jpg', 'n32.jpg', 'n50.jpg', 'n29.jpg', 'n11.jpg'], accent=WINE, dur=3.6),
-    dict(type='steps', kicker='سهل وسريع', title='اطلبه في 4 خطوات', steps=SHOP, accent=WINE, dur=4.4),
-    dict(CTA, accent=WINE, line1='متجرنا', line2='التوصيل لكل الولايات')]),
+ 'm-1224-reel': dict(kind='reel', music=('bright', 24), scenes=[dict(type='hook', cover='fz-banafsaj.jpg', accent=WINE, kicker='هدية العطلة', text='ابحث عن هدية تبقى؟ أهدِ كتاباً', dur=3.2),
+    dict(type='quote', text='بعض الكتب تجرحك لتوقظك، وبعضها تضمّد جراحك كمرهمٍ خفي', by='خديجة سندس حمادوش · بنفسج الروح', accent=WINE, dur=4.4)]
+    + [B(b, accent=WINE, dur=2.8, badge='من إصداراتنا') for b in FRESH[2:]] + [dict(CTA, accent=WINE, line1='اختر هديتك من متجرنا', line2='التوصيل لكل الولايات')]),
 }
 # 2026-12-12 owner: no more photo cards. Flat FRONT covers (tools/design/w3/fronts.py -> covers/f*.jpg)
 # become real 3D books; multi-book layouts are neat shelves. Spine RIGHT for Arabic, LEFT for Latin books.
