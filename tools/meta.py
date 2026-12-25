@@ -106,12 +106,25 @@ def ig_publish(page, kind, media, caption, user_tags=None):
             time.sleep(10)  # container not ready yet
 
 
+def fb_photo(pid, params, token):
+    """Upload a photo. Facebook sometimes fails to fetch a good image (subcode 2069019);
+    nothing is created then, so only that error is retried."""
+    for attempt in range(4):
+        try:
+            return call(f'{pid}/photos', params, token=token, post=True)['id']
+        except RuntimeError as e:
+            if '2069019' not in str(e) or attempt == 3:
+                raise
+            print('  image not fetched, retrying')
+            time.sleep(15)
+
+
 def fb_publish(page, kind, media, caption):
     t, pid = page['token'], page['id']
     if kind == 'text':
         return call(f'{pid}/feed', {'message': caption}, token=t, post=True)['id']
     if kind == 'image':
-        return call(f'{pid}/photos', {'url': media, 'message': caption}, token=t, post=True)['id']
+        return fb_photo(pid, {'url': media, 'message': caption}, t)
     if kind == 'album':
         try:
             aid = call(f'{pid}/albums', {'name': caption.split('\n')[0][:60], 'message': caption}, token=t, post=True)['id']
@@ -124,7 +137,7 @@ def fb_publish(page, kind, media, caption):
             return aid
         kind = 'carousel'
     if kind == 'carousel':
-        ids = [call(f'{pid}/photos', {'url': m, 'published': 'false'}, token=t, post=True)['id'] for m in media]
+        ids = [fb_photo(pid, {'url': m, 'published': 'false'}, t) for m in media]
         p = {'message': caption}
         for i, x in enumerate(ids):
             p[f'attached_media[{i}]'] = json.dumps({'media_fbid': x})
@@ -132,7 +145,7 @@ def fb_publish(page, kind, media, caption):
     if kind == 'story':
         if media.endswith('.mp4'):
             raise RuntimeError('video stories on Facebook are not supported by this tool yet')
-        ph = call(f'{pid}/photos', {'url': media, 'published': 'false'}, token=t, post=True)['id']
+        ph = fb_photo(pid, {'url': media, 'published': 'false'}, t)
         return call(f'{pid}/photo_stories', {'photo_id': ph}, token=t, post=True).get('post_id', ph)
     # video -> reel: start, upload by URL, finish
     vid = call(f'{pid}/video_reels', {'upload_phase': 'start'}, token=t, post=True)['video_id']
