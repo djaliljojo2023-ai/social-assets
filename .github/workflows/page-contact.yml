@@ -1,0 +1,16 @@
+name: page-contact
+on:
+  push:
+    branches: ['claude/page-contact-email']
+    paths: ['.github/workflows/page-contact.yml']
+permissions:
+  contents: read
+jobs:
+  contact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/page_contact.py
+        env:
+          META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
+          NEW_EMAIL: ''
