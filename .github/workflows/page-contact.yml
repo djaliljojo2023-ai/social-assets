@@ -13,4 +13,5 @@ jobs:
       - run: python3 tools/page_contact.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
-          NEW_EMAIL: 'contact@editionsmarouchka.com'
+          NEW_EMAIL: ''
+          NEW_WEBSITE: 'https://editionsmarouchka.com'
