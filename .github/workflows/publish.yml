@@ -20,6 +20,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 3
+        with:
+          sparse-checkout: |
+            tools/*.py
+            queue
+          sparse-checkout-cone-mode: false
+          filter: blob:none
       - run: python3 tools/publish.py
         env:
           META_USER_TOKEN: ${{ secrets.META_USER_TOKEN }}
