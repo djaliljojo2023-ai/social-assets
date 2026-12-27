@@ -1,0 +1,34 @@
+name: public-post
+on:
+  workflow_dispatch:
+    inputs:
+      url: {required: true, description: 'Public Facebook post link'}
+      cleanup: {default: '0', description: '1 = only delete the temporary release'}
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - if: inputs.cleanup == '1'
+        run: gh release delete page-media-tmp -R ${{ github.repository }} -y --cleanup-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: inputs.cleanup != '1'
+        uses: actions/checkout@v4
+      - if: inputs.cleanup != '1'
+        run: python3 tools/public_post.py
+        env:
+          URL: ${{ inputs.url }}
+      - if: inputs.cleanup != '1'
+        name: seal (only Claude's private key can open it) and hand off via temporary release
+        run: |
+          cd pm && zip -qr ../pm.zip . && cd ..
+          K=$(openssl rand -hex 32); export K
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass env:K -in pm.zip -out page-media.enc
+          printf %s "$K" | openssl pkeyutl -encrypt -pubin -inkey inbox/inbox-public.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out page-media.key
+          rm -rf pm pm.zip
+          gh release delete page-media-tmp -y --cleanup-tag || true
+          gh release create page-media-tmp page-media.enc page-media.key --title "temp sealed media" --notes "encrypted; deleted after download" --prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
