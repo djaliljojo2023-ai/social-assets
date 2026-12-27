@@ -5,7 +5,7 @@ import { FONTS, A } from '../base.mjs';
 export { A };
 const FD = 'file://' + path.resolve('node_modules/@fontsource');
 const x = (fam, dir, ws, subs) => ws.flatMap(w => subs.map(s => `@font-face{font-family:'${fam}';font-weight:${w};src:url('${FD}/${dir}/files/${dir}-${s}-${w}-normal.woff2') format('woff2');${s === 'latin' ? 'unicode-range:U+0000-00FF,U+2000-206F,U+2212;' : ''}}`)).join('\n');
-const X = [x('Ruqaa', 'aref-ruqaa', [400, 700], ['arabic', 'latin']), x('Rakkas', 'rakkas', [400], ['arabic', 'latin']), x('Lalezar', 'lalezar', [400], ['arabic', 'latin']),
+const X = [x('Lalezar', 'lalezar', [400], ['arabic', 'latin']),
   x('Marhey', 'marhey', [400, 700], ['arabic', 'latin']), x('VT', 'vt323', [400], ['latin']), x('Elite', 'special-elite', [400], ['latin']), x('Playfair', 'playfair-display', [400, 700], ['latin'])].join('\n');
 const CSS = `
 @keyframes up{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
@@ -33,9 +33,17 @@ export const S = (t0, t1, html, bg = 'transparent') => `<div class="abs" style="
 // Marouchka signature: small, changes ink with the background
 export const sig = (ink, y = 56, s = 1) => `<div class="abs" style="top:${y}px;right:60px;left:60px;display:flex;justify-content:space-between;align-items:center;color:${ink}">
 <div style="display:flex;align-items:center;gap:${16 * s}px"><img src="${LOGO}" style="width:${70 * s}px;background:#fff;border-radius:${14 * s}px;padding:${9 * s}px"><span style="font:700 ${30 * s}px Messiri">دار ماروشكا</span></div><span class="ltr" style="font:500 ${24 * s}px Readex;opacity:.8">editionsmarouchka.com</span></div>`;
-// approved mockup book (page block + swapped cover) with a floor shadow
-export const book = (c, w, css = '', dark = .45) => `<div style="position:relative;width:${w}px;${css}"><div style="position:absolute;left:-8%;right:4%;bottom:-1.5%;height:7%;background:rgba(0,0,0,${dark});filter:blur(${Math.round(w * .035)}px);border-radius:50%"></div><img src="${A(`w5/mock/${c}.png`)}" style="position:relative;width:100%;display:block"></div>`;
-export const front = (c, w, css = '') => `<img src="${A(`../../studio/public/covers/${c}.jpg`)}" style="width:${w}px;display:block;border-radius:2px 5px 5px 2px;box-shadow:0 30px 50px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.2);${css}">`;
+// Approved mockup book standing on the floor. The base of the mockup is not horizontal: it runs from the page block's back
+// corner (0,.913) to the near corner (.105,.996) and up to the right corner (1,.936). The shadow must follow those edges,
+// otherwise the right side of the book looks like it floats (owner 2026-12-27). Light comes from the upper left.
+const ratio = c => { const b = fs.readFileSync(`w5/mock/${c}.png`); return b.readUInt32BE(20) / b.readUInt32BE(16); };
+export const book = (c, w, css = '', dark = .45) => { const h = ratio(c) * 100, P = a => a.map(([x, y]) => `${x},${(y * h).toFixed(2)}`).join(' '), k = w / 100, id = 'sh' + c + w;
+  const g = (n, b) => `<filter id="${id}${n}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${b}"/></filter>`;
+  return `<div style="position:relative;width:${w}px;${css}"><svg style="position:absolute;left:0;top:0;overflow:visible" width="${w}" height="${h * k}" viewBox="0 0 100 ${h}"><defs>${g('a', 3.2)}${g('b', 1.3)}${g('c', .45)}</defs>
+<polygon points="${P([[4, .93], [11, 1.004], [103, .955], [122, .9], [92, .85]])}" fill="#000" opacity="${dark}" filter="url(#${id}a)"/><polygon points="${P([[-1, .905], [10.3, 1.007], [101.5, .95], [103, .925], [90, .9]])}" fill="#000" opacity="${Math.min(.9, dark + .15)}" filter="url(#${id}b)"/><polygon points="${P([[0, .905], [10.4, 1.0015], [100.2, .941], [90, .9]])}" fill="#000" opacity=".85" filter="url(#${id}c)"/></svg><img src="${A(`w5/mock/${c}.png`)}" style="position:relative;width:100%;display:block"></div>`; };
+// ground plane for a book to stand on: from y to the bottom of the page
+export const floor = (y, c1, c2) => `<div class="abs" style="left:0;right:0;top:${y}px;bottom:0;background:linear-gradient(180deg,${c1},${c2})"></div>`;
+export const front = (c, w, css = '') => `<img src="${A(`../../studio/public/covers/${c}.jpg`)}" style="width:${w}px;display:block;border-radius:2px 5px 5px 2px;box-shadow:0 2px 4px rgba(0,0,0,.6),4px 10px 16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.2);${css}">`;
 // paper / grain textures
 export const noise = (o = .12, f = .8, blend = 'multiply') => `<div class="abs" style="inset:0;opacity:${o};mix-blend-mode:${blend};pointer-events:none;background-image:url(&quot;data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .9 0 0 0 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>&quot;)"></div>`;
 let bp, br; const open = async () => br = await (bp ||= pwm.chromium.launch());
