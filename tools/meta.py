@@ -90,7 +90,7 @@ def ig_publish(page, kind, media, caption, user_tags=None):
     else:
         p = {'caption': caption} if kind != 'story' else {}
         if kind == 'video':
-            p.update(media_type='REELS', video_url=media, share_to_feed='true')
+            p.update(media_type='REELS', video_url=media, share_to_feed='true', thumb_offset='2000')  # cover = 2 s frame, frame 0 is still empty
         elif kind == 'story':
             p.update(media_type='STORIES', **({'video_url': media} if media.endswith('.mp4') else {'image_url': media}))
         else:
