@@ -17,6 +17,9 @@ def delete(obj, token):
 
 
 for qid in ids:
+    if '/' in qid:  # "brand/object-id" deletes one exact copy, e.g. a duplicate that published.json does not list
+        brand, obj = qid.split('/', 1)
+        print(brand, obj, delete(obj, ps[brand]['token'])); continue
     qid, _, only = qid.partition(':')  # "id:facebook" deletes one network only
     for net in ((only,) if only else ('facebook', 'instagram')):
         rec = pub.get(f'{qid}:{net}')
