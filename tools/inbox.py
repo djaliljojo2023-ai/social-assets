@@ -66,10 +66,20 @@ def fetch_brand(key, pg, done):
     for post in walk(f'{pid}/posts', {'fields': 'id,message,created_time', 'limit': 50}, t, 150):
         if ts(post['created_time']) < since - timedelta(days=60):
             break
-        for c in walk(f"{post['id']}/comments", {'fields': 'id,message,from,created_time,comments.limit(50){from,message}', 'filter': 'toplevel', 'limit': 100}, t):
+        for c in walk(f"{post['id']}/comments", {'fields': 'id,message,from,created_time,comments.limit(50){id,from,message,created_time}', 'filter': 'toplevel', 'limit': 100}, t):
+            subs = sorted(c.get('comments', {}).get('data', []), key=lambda x: x.get('created_time', ''))
+            mine = [x for x in subs if x.get('from', {}).get('id') == pid]
+            if mine:
+                # Replies that people wrote after the page's last answer in this thread (answered on the top-level comment).
+                for x in subs:
+                    if x.get('from', {}).get('id') != pid and x['created_time'] > mine[-1]['created_time'] \
+                            and h(x['id']) not in done and ts(x['created_time']) >= since:
+                        items.append(dict(type='fb_comment', brand=key, id=x['id'], target=c['id'], nested=True,
+                                          text=x.get('message', ''), author=x.get('from', {}).get('name'), at=x['created_time'],
+                                          parent=c.get('message', ''), post=(post.get('message') or '')[:300]))
             if c.get('from', {}).get('id') == pid or h(c['id']) in done or ts(c['created_time']) < since:
                 continue
-            if any(x.get('from', {}).get('id') == pid for x in c.get('comments', {}).get('data', [])):
+            if mine:
                 continue
             items.append(dict(type='fb_comment', brand=key, id=c['id'], text=c.get('message', ''), author=c.get('from', {}).get('name'),
                               at=c['created_time'], post=(post.get('message') or '')[:300]))
@@ -79,10 +89,20 @@ def fetch_brand(key, pg, done):
         for m in walk(f'{ig}/media', {'fields': 'id,caption,timestamp,permalink', 'limit': 50}, t, 150):
             if ts(m['timestamp']) < since - timedelta(days=60):
                 break
-            for c in walk(f"{m['id']}/comments", {'fields': 'id,text,username,timestamp,replies{username}', 'limit': 50}, t):
+            for c in walk(f"{m['id']}/comments", {'fields': 'id,text,username,timestamp,replies{id,username,text,timestamp}', 'limit': 50}, t):
+                subs = sorted(c.get('replies', {}).get('data', []), key=lambda x: x.get('timestamp', ''))
+                mine = [x for x in subs if x.get('username') == me]
+                if mine:
+                    # Instagram only takes replies on top-level comments: answer in the same thread (target = parent).
+                    for x in subs:
+                        if x.get('username') != me and x['timestamp'] > mine[-1]['timestamp'] \
+                                and h(x['id']) not in done and ts(x['timestamp']) >= since:
+                            items.append(dict(type='ig_comment', brand=key, id=x['id'], target=c['id'], nested=True,
+                                              text=x.get('text', ''), author=x.get('username'), at=x['timestamp'],
+                                              parent=c.get('text', ''), post=(m.get('caption') or '')[:300], link=m.get('permalink')))
                 if c.get('username') == me or h(c['id']) in done or ts(c['timestamp']) < since:
                     continue
-                if any(x.get('username') == me for x in c.get('replies', {}).get('data', [])):
+                if mine:
                     continue
                 items.append(dict(type='ig_comment', brand=key, id=c['id'], text=c.get('text', ''), author=c.get('username'),
                                   at=c['timestamp'], post=(m.get('caption') or '')[:300], link=m.get('permalink')))
@@ -154,9 +174,9 @@ def reply():
             if r.get('skip'):
                 pass
             elif r['type'] == 'fb_comment':
-                meta.call(f"{r['id']}/comments", {'message': r['message']}, token=pg['token'], post=True)
+                meta.call(f"{r.get('target') or r['id']}/comments", {'message': r['message']}, token=pg['token'], post=True)
             elif r['type'] == 'ig_comment':
-                meta.call(f"{r['id']}/replies", {'message': r['message']}, token=pg['token'], post=True)
+                meta.call(f"{r.get('target') or r['id']}/replies", {'message': r['message']}, token=pg['token'], post=True)
             elif r['type'] in ('fb_dm', 'ig_dm'):
                 body = {'recipient': json.dumps({'id': r['to']}), 'messaging_type': 'RESPONSE',
                         'message': json.dumps({'text': r['message']}, ensure_ascii=False)}
